@@ -1,3 +1,5 @@
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+
 const phrases = [
   "Não apenas compliance. Controle.",
   "Não apenas documentação. Evidência.",
@@ -28,13 +30,14 @@ export function BrandStatement() {
     <section className="relative overflow-hidden py-16 sm:py-20">
       <div aria-hidden className="dots-bg absolute inset-0 -z-10 opacity-40" />
       <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-300">
-          Nossa proposta
-        </p>
-        <p className="mt-5 text-balance text-2xl font-semibold leading-snug tracking-tight text-fg sm:text-3xl lg:text-4xl">
+        <p className="font-misc text-[11px] text-brand-300">Nossa proposta</p>
+        <SplitHeadline
+          as="p"
+          className="font-display mt-5 text-[2.15rem] text-fg sm:text-5xl lg:text-[4.35rem]"
+        >
           Demonstramos, com evidências técnicas, que seus sistemas de IA estão identificados,
           avaliados, controlados e monitorados.
-        </p>
+        </SplitHeadline>
         <p className="mt-5 text-lg text-fg-muted">Não entregamos documentos. Resolvemos problemas de IA.</p>
       </div>
     </section>

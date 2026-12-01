@@ -90,16 +90,19 @@ export function Problems() {
 
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {problems.map((p, i) => (
-          <Reveal as="li" key={p.title} delay={(i % 3) * 80} className="card card-hover group flex flex-col p-6">
+          <Reveal as="li" key={p.title} delay={(i % 3) * 80} className="feature-card card card-hover group flex flex-col p-6">
             <div className="flex items-center justify-between">
               <span className="grid size-10 place-items-center rounded-lg border border-line bg-white/[0.03] text-fg-muted transition-colors group-hover:border-brand-500/40 group-hover:text-brand-300">
                 <p.icon className="size-[18px]" aria-hidden />
               </span>
-              <span className="font-mono text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+              <span className="feature-num font-misc text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <h3 className="mt-5 text-lg font-semibold tracking-tight text-fg">{p.title}</h3>
+            <h3 className="feature-title mt-5 text-lg font-semibold tracking-tight text-fg">
+              {p.title}
+              <span className="feature-line" aria-hidden />
+            </h3>
             <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{p.desc}</p>
-            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand-300">
+            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-misc text-[10.5px] uppercase tracking-[0.14em] text-brand-300">
               <span className="text-fg-subtle">→</span> {p.fix}
             </p>
           </Reveal>

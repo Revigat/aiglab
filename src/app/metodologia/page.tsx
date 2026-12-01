@@ -38,15 +38,15 @@ export default function Page() {
           {methodology.map((m, i) => (
             <Reveal as="li" key={m.step} delay={i * 50} className="card grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
               <div className="lg:col-span-3">
-                <p className="font-mono text-sm tracking-[0.16em] text-brand-300">{m.step}</p>
-                <h2 className="mt-2 text-2xl font-semibold uppercase tracking-wide text-fg">{m.name}</h2>
+                <p className="font-misc text-sm tracking-[0.16em] text-brand-300">{m.step}</p>
+                <h2 className="font-display mt-2 text-[2.4rem] text-fg">{m.name}</h2>
                 <p className="mt-1 text-sm text-fg-muted">{m.short}</p>
               </div>
               <div className="lg:col-span-5">
                 <p className="leading-relaxed text-fg-muted">{m.desc}</p>
               </div>
               <div className="lg:col-span-4">
-                <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Resultados</p>
+                <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Resultados</p>
                 <ul className="grid gap-1.5">
                   {m.outputs.map((o) => (
                     <li key={o} className="flex items-center gap-2 text-[14px] text-fg">

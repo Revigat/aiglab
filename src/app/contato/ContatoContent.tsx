@@ -57,7 +57,7 @@ export function ContatoHeading() {
   return (
     <>
       <Reveal delay={80}>
-        <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-fg sm:text-5xl">
+        <h1 className="font-display text-glow mt-5 text-balance text-[2.7rem] text-fg sm:text-6xl lg:text-[4.6rem]">
           {t.title}
         </h1>
       </Reveal>
@@ -72,6 +72,7 @@ export function ContatoForm() {
   const tema = useTema();
   return (
     <LeadForm
+      variant="drawer"
       source={tema === "agentes" ? "agentes" : tema === "diagnostico" ? "diagnostico" : "contato"}
       topic={tema ?? "diagnostico"}
       submitLabel={tema === "agentes" ? "Avaliar meus agentes" : "Solicitar diagnóstico"}

@@ -1,69 +1,212 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
 import { methodology } from "@/config/services";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Container";
+import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
+
+const STEP_COUNT = methodology.length;
 
 export function Methodology({ detailed = false, showLink = true }: { detailed?: boolean; showLink?: boolean }) {
-  return (
-    <Section id="metodologia">
-      <SectionHeading
-        eyebrow="Metodologia"
-        title={
-          <>
-            Identificar → Avaliar → Controlar → Monitorar → Evidenciar → Melhorar
-          </>
-        }
-        description="Um ciclo, não um projeto com fim. Cada etapa alimenta a próxima."
-        align="center"
-      />
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const activeRef = useRef(0);
+  const [active, setActive] = useState(0);
+  const stId = `metodologia-${useId().replace(/:/g, "")}`;
 
-      <ol className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <span
-          aria-hidden
-          className="absolute left-0 right-0 top-[52px] hidden h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent xl:block"
-        />
-        {methodology.map((m, i) => (
-          <Reveal
-            as="li"
-            key={m.step}
-            delay={i * 70}
-            className="card card-hover relative flex flex-col p-5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] tracking-[0.16em] text-brand-300">{m.step}</span>
-              <span
-                aria-hidden
-                className="grid size-6 place-items-center rounded-full border border-brand-500/40 bg-bg"
+  useGSAP(
+    () => {
+      const wrapper = wrapperRef.current;
+      const pin = pinRef.current;
+      if (!wrapper || !pin) return;
+
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        ScrollTrigger.create({
+          id: stId,
+          trigger: wrapper,
+          start: "top top+=72",
+          end: "bottom bottom",
+          pin,
+          pinSpacing: false,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (barRef.current) {
+              barRef.current.style.transform = `scaleX(${self.progress})`;
+            }
+            const next = Math.min(STEP_COUNT - 1, Math.floor(self.progress * STEP_COUNT));
+            if (next !== activeRef.current) {
+              activeRef.current = next;
+              setActive(next);
+            }
+          },
+        });
+      });
+    },
+    { scope: wrapperRef },
+  );
+
+  const scrollToStep = (index: number) => {
+    const st = ScrollTrigger.getById(stId);
+    if (!st) return;
+    const progress = (index + 0.5) / STEP_COUNT;
+    const y = st.start + (st.end - st.start) * progress;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  };
+
+  return (
+    <section id="metodologia" className="relative">
+      <div className="method-stack">
+        <Section>
+          <SectionHeading
+            eyebrow="Metodologia"
+            title="Identificar → Avaliar → Controlar → Monitorar → Evidenciar → Melhorar"
+            description="Um ciclo, não um projeto com fim. Cada etapa alimenta a próxima."
+            align="center"
+          />
+
+          <ol className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {methodology.map((m, i) => (
+              <Reveal
+                as="li"
+                key={m.step}
+                delay={i * 70}
+                className="feature-card card card-hover relative flex flex-col p-5"
               >
-                <span className="size-2 rounded-full bg-brand-400" />
-              </span>
+                <div className="flex items-center justify-between">
+                  <span className="feature-num font-misc text-[11px] text-brand-300">{m.step}</span>
+                  <span
+                    aria-hidden
+                    className="grid size-6 place-items-center rounded-full border border-brand-500/40 bg-bg"
+                  >
+                    <span className="size-2 rounded-full bg-brand-400" />
+                  </span>
+                </div>
+                <h3 className="feature-title font-display mt-4 text-[1.85rem] text-fg">
+                  {m.name}
+                  <span className="feature-line" aria-hidden />
+                </h3>
+                <p className="mt-1 text-sm text-fg-muted">{m.short}</p>
+                {detailed && (
+                  <>
+                    <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{m.desc}</p>
+                    <ul className="mt-4 grid gap-1 border-t border-line pt-3">
+                      {m.outputs.map((o) => (
+                        <li key={o} className="font-misc text-[10.5px] text-fg-subtle">
+                          · {o}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </Reveal>
+            ))}
+          </ol>
+
+          {showLink && (
+            <Reveal delay={200} className="mt-10 text-center">
+              <Button href="/metodologia" variant="secondary" arrow>
+                Ver metodologia completa
+              </Button>
+            </Reveal>
+          )}
+        </Section>
+      </div>
+
+      <div
+        ref={wrapperRef}
+        className="method-desktop"
+        style={{ ["--method-steps" as string]: STEP_COUNT }}
+      >
+        <div ref={pinRef} className="method-pin bg-bg">
+          <Container className="flex h-full flex-col justify-center py-8">
+            <p className="font-misc text-[11px] text-brand-300">Metodologia</p>
+            <h2 className="font-display mt-3 max-w-5xl text-[1.7rem] text-fg sm:text-[2.15rem] lg:text-[2.7rem]">
+              Identificar → Avaliar → Controlar → Monitorar → Evidenciar → Melhorar
+            </h2>
+            <p className="mt-3 max-w-2xl text-base text-fg-muted sm:text-lg">
+              Um ciclo, não um projeto com fim. Cada etapa alimenta a próxima.
+            </p>
+
+            <div
+              className="mt-6 h-0.5 w-full bg-line"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={STEP_COUNT}
+              aria-valuenow={active + 1}
+              aria-label="Progresso da metodologia"
+            >
+              <span ref={barRef} className="block h-0.5 w-full origin-left scale-x-0 bg-brand-400" />
             </div>
-            <h3 className="mt-4 text-lg font-semibold uppercase tracking-wide text-fg">{m.name}</h3>
-            <p className="mt-1 text-sm text-fg-muted">{m.short}</p>
-            {detailed && (
-              <>
-                <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{m.desc}</p>
-                <ul className="mt-4 grid gap-1 border-t border-line pt-3">
-                  {m.outputs.map((o) => (
-                    <li key={o} className="font-mono text-[10.5px] uppercase tracking-wider text-fg-subtle">
-                      · {o}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </Reveal>
-        ))}
-      </ol>
+
+            <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Etapas da metodologia">
+              {methodology.map((m, i) => (
+                <button
+                  key={m.step}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  onClick={() => scrollToStep(i)}
+                  className={cn(
+                    "font-misc border px-3 py-1.5 text-[10px] transition-colors sm:text-[11px]",
+                    i === active
+                      ? "border-brand-400/70 bg-brand-500/10 text-brand-300"
+                      : "border-line text-fg-subtle hover:border-line-strong hover:text-fg",
+                  )}
+                >
+                  <span className="text-brand-300">{m.step}</span> {m.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="method-panels mt-8">
+              {methodology.map((m, i) => (
+                <article
+                  key={m.step}
+                  id={`${stId}-panel-${i}`}
+                  role="tabpanel"
+                  className={cn("method-panel", i === active && "is-active")}
+                  inert={i === active ? undefined : true}
+                  aria-hidden={i !== active}
+                >
+                  <p className="font-misc text-[12px] text-brand-300">
+                    {m.step}
+                    <span className="text-fg-subtle"> / {String(STEP_COUNT).padStart(2, "0")}</span>
+                  </p>
+                  <h3 className="font-display mt-2 text-[clamp(2.5rem,6vw,4.5rem)] text-fg">{m.name}</h3>
+                  <p className="mt-3 max-w-2xl text-lg text-fg">{m.short}</p>
+                  <p className="mt-2 max-w-2xl leading-relaxed text-fg-muted">{m.desc}</p>
+                  {detailed && (
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {m.outputs.map((o) => (
+                        <li key={o} className="font-misc border border-line px-2.5 py-1 text-[10px] text-fg-subtle">
+                          {o}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+          </Container>
+        </div>
+      </div>
 
       {showLink && (
-        <Reveal delay={200} className="mt-10 text-center">
-          <Button href="/metodologia" variant="secondary" arrow>
-            Ver metodologia completa
-          </Button>
-        </Reveal>
+        <div className="method-desktop-link">
+          <Container className="pb-16 text-center">
+            <Button href="/metodologia" variant="secondary" arrow>
+              Ver metodologia completa
+            </Button>
+          </Container>
+        </div>
       )}
-    </Section>
+    </section>
   );
 }

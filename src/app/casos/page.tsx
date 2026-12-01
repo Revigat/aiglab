@@ -107,17 +107,17 @@ export default function Page() {
               <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300">{c.sector}</span>
+                    <span className="font-misc text-[11px] uppercase tracking-[0.14em] text-brand-300">{c.sector}</span>
                     <Badge status={c.risk.status}>{c.risk.label}</Badge>
                   </div>
-                  <h2 className="mt-3 text-balance text-xl font-semibold leading-snug tracking-tight text-fg sm:text-2xl">
+                  <h2 className="font-display mt-3 text-balance text-[1.85rem] text-fg sm:text-[2.3rem]">
                     {c.title}
                   </h2>
-                  <p className="mt-2 font-mono text-[11px] text-fg-subtle">{c.system}</p>
+                  <p className="mt-2 font-misc text-[11px] text-fg-subtle">{c.system}</p>
                   <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">{c.problem}</p>
                 </div>
                 <div className="lg:col-span-3">
-                  <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-warn">O que encontramos</p>
+                  <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-warn">O que encontramos</p>
                   <ul className="grid gap-1.5">
                     {c.found.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-[14px] text-fg-muted">
@@ -127,7 +127,7 @@ export default function Page() {
                   </ul>
                 </div>
                 <div className="lg:col-span-3">
-                  <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand-300">O que fizemos</p>
+                  <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-brand-300">O que fizemos</p>
                   <ul className="grid gap-1.5">
                     {c.did.map((d) => (
                       <li key={d} className="flex items-start gap-2 text-[14px] text-fg-muted">
@@ -137,7 +137,7 @@ export default function Page() {
                   </ul>
                 </div>
                 <div className="rounded-xl border border-ok/25 bg-ok/[0.06] p-4 lg:col-span-2">
-                  <p className="mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ok">Evidência</p>
+                  <p className="mb-1.5 font-misc text-[10.5px] uppercase tracking-[0.14em] text-ok">Evidência</p>
                   <p className="text-[13.5px] leading-relaxed text-fg">{c.result}</p>
                 </div>
               </div>

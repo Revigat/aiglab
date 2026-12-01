@@ -37,7 +37,7 @@ function Flow({
       <div className="flex items-center justify-between">
         <p
           className={cn(
-            "font-mono text-[11px] uppercase tracking-[0.16em]",
+            "font-misc text-[11px] uppercase tracking-[0.16em]",
             tone === "brand" ? "text-brand-300" : "text-fg-subtle",
           )}
         >

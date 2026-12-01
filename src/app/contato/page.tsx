@@ -33,7 +33,7 @@ export default function Page() {
               </Suspense>
 
               <Reveal delay={240} className="mt-10 grid gap-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">O que acontece depois</p>
+                <p className="font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">O que acontece depois</p>
                 <ol className="grid gap-3">
                   {[
                     "Um especialista analisa o contexto e responde em até 1 dia útil.",
@@ -41,7 +41,7 @@ export default function Page() {
                     "Proposta de diagnóstico ou escopo, com etapas, prazos e entregáveis.",
                   ].map((s, i) => (
                     <li key={s} className="flex gap-3 text-[14.5px] text-fg-muted">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-md border border-brand-500/30 bg-brand-500/10 font-mono text-[11px] text-brand-300">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-md border border-brand-500/30 bg-brand-500/10 font-misc text-[11px] text-brand-300">
                         {i + 1}
                       </span>
                       {s}
@@ -67,7 +67,7 @@ export default function Page() {
             </div>
 
             <Reveal delay={200} className="lg:col-span-7">
-              <div className="card p-6 sm:p-8">
+              <div className="contact-drawer border border-white/10 bg-[#060a12] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-8">
                 <Suspense fallback={<div className="h-96" aria-hidden />}>
                   <ContatoForm />
                 </Suspense>
@@ -79,7 +79,7 @@ export default function Page() {
 
       <Section tone="elevated" className="mt-20">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-balance text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+          <p className="font-display text-balance text-[1.85rem] text-fg sm:text-[2.4rem]">
             Falamos com CIO, CTO, CISO, DPO, jurídico, compliance, conselho e diretoria, e traduzimos entre eles.
           </p>
           <p className="mt-3 text-fg-muted">

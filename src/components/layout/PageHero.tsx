@@ -76,7 +76,7 @@ export function PageHero({
               <Eyebrow>{eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="font-display mt-5 text-balance text-[2.7rem] text-fg sm:text-6xl lg:text-[5.15rem]">
                 {title}
               </h1>
             </Reveal>

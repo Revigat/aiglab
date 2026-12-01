@@ -2,11 +2,11 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const inputBase =
-  "w-full rounded-lg border bg-white/[0.03] px-3.5 py-2.5 text-[15px] text-fg placeholder:text-fg-subtle transition-colors focus:bg-white/[0.05] disabled:opacity-60 aria-[invalid=true]:border-danger/60";
+  "font-misc w-full rounded-lg border bg-white/[0.03] px-3.5 py-2.5 text-[13px] text-fg placeholder:text-fg-subtle transition-colors focus:bg-white/[0.05] disabled:opacity-60 aria-[invalid=true]:border-danger/60";
 
 export function Label({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-fg">
+    <label htmlFor={htmlFor} className="font-misc mb-2 block text-[11px] text-fg-subtle">
       {children}
       {optional && <span className="ml-1.5 text-xs font-normal text-fg-subtle">(opcional)</span>}
     </label>
@@ -67,7 +67,7 @@ export function Textarea({ error, className, id, ...props }: TextareaProps) {
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? errId : undefined}
-        className={cn(inputBase, "min-h-[120px] resize-y", error ? "border-danger/60" : "border-line-strong hover:border-white/30", className)}
+        className={cn(inputBase, "normal-case min-h-[140px] resize-y", error ? "border-danger/60" : "border-line-strong hover:border-white/30", className)}
         {...props}
       />
       <ErrorText id={errId}>{error}</ErrorText>
