@@ -102,8 +102,9 @@ export function Problems() {
               <span className="feature-line" aria-hidden />
             </h3>
             <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{p.desc}</p>
-            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-misc text-[10.5px] uppercase tracking-[0.14em] text-brand-300">
-              <span className="text-fg-subtle">→</span> {p.fix}
+            <p className="mt-5 flex min-w-0 items-start gap-2 border-t border-line pt-4 font-misc text-[10px] text-brand-300">
+              <span className="shrink-0 text-fg-subtle">→</span>
+              <span className="min-w-0">{p.fix}</span>
             </p>
           </Reveal>
         ))}

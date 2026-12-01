@@ -56,7 +56,7 @@ export function RiskMatrix({ className }: { className?: string }) {
                         <span
                           key={s.name}
                           title={s.name}
-                          className="absolute inset-x-1 rounded bg-bg/90 px-1 py-0.5 text-center font-mono text-[8px] leading-tight text-fg"
+                          className="absolute inset-x-0.5 whitespace-normal break-words rounded bg-bg/90 px-0.5 py-px text-center font-mono text-[6.5px] leading-[1.05] text-fg"
                           style={{ top: `${6 + k * 42}%` }}
                         >
                           {s.name}

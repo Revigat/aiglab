@@ -28,12 +28,12 @@ export function ComplianceMap({ className }: { className?: string }) {
           ].map((m) => (
             <div key={m.l} className="rounded-lg border border-line bg-white/[0.02] px-3 py-2.5">
               <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle">{m.l}</p>
-              <p className={cn("mt-1 font-mono text-xl font-semibold", m.c)}>{m.v}</p>
+              <p data-count={m.v} className={cn("mt-1 font-mono text-xl font-semibold tabular-nums", m.c)}>{m.v}</p>
             </div>
           ))}
         </div>
         <div className="rounded-xl border border-line bg-white/[0.02]">
-          <div className="grid grid-cols-[1fr_72px] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[110px_1fr_150px_56px_72px]">
+          <div className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
             <span className="hidden @2xl:block">Referência</span>
             <span>Requisito</span>
             <span className="hidden @2xl:block">Controle</span>
@@ -42,7 +42,7 @@ export function ComplianceMap({ className }: { className?: string }) {
           </div>
           <ul>
             {rows.map((r) => (
-              <li key={r.req} className="grid grid-cols-[1fr_72px] items-center gap-2 border-b border-line/60 px-3.5 py-2.5 text-[12px] last:border-0 @2xl:grid-cols-[110px_1fr_150px_56px_72px]">
+              <li key={r.req} className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line/60 px-3.5 py-2.5 text-[12px] last:border-0 @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
                 <span className="hidden font-mono text-[10.5px] text-brand-300 @2xl:block">{r.ref}</span>
                 <div className="min-w-0">
                   <p className="truncate text-fg">{r.req}</p>
@@ -50,7 +50,7 @@ export function ComplianceMap({ className }: { className?: string }) {
                 </div>
                 <span className="hidden truncate text-fg-muted @2xl:block">{r.control}</span>
                 <span className="hidden font-mono text-fg-muted @2xl:block">{r.evidence}</span>
-                <span className={cn("rounded border px-1.5 py-0.5 text-center font-mono text-[9.5px] uppercase tracking-wider", tone[r.status as keyof typeof tone].cls)}>
+                <span className={cn("misc-fit font-misc rounded border", tone[r.status as keyof typeof tone].cls)}>
                   {tone[r.status as keyof typeof tone].label}
                 </span>
               </li>

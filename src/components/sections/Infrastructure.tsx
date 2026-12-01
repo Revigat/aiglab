@@ -17,8 +17,8 @@ const transversal = ["Identity", "Risk", "Policy", "Control", "Monitoring", "Evi
 export function Infrastructure() {
   return (
     <Section id="infraestrutura" tone="elevated">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+      <div className="grid min-w-0 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="min-w-0 lg:col-span-5">
           <SectionHeading
             eyebrow="Posicionamento"
             title="Não somos apenas consultoria. Construímos a infraestrutura de governança de IA."
@@ -39,14 +39,14 @@ export function Infrastructure() {
           </Reveal>
         </div>
 
-        <Reveal delay={100} className="lg:col-span-7">
-          <div className="window relative p-4 sm:p-6">
-            <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-              <ol className="grid gap-2">
+        <Reveal delay={100} className="min-w-0 lg:col-span-7">
+          <div className="window relative min-w-0 p-4 sm:p-6">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <ol className="grid min-w-0 gap-2">
                 {stack.map((s, i) => (
                   <li
                     key={s.label}
-                    className="flex items-center gap-3.5 rounded-xl border border-line bg-white/[0.02] px-4 py-3"
+                    className="flex min-w-0 items-center gap-3.5 rounded-xl border border-line bg-white/[0.02] px-4 py-3"
                   >
                     <span className="font-misc text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
                     <s.icon className="size-4 shrink-0 text-brand-300" aria-hidden />
@@ -65,7 +65,7 @@ export function Infrastructure() {
                   {transversal.map((t) => (
                     <li
                       key={t}
-                      className="rounded-md border border-brand-500/30 bg-bg/70 px-2 py-1.5 text-center font-misc text-[11px] uppercase tracking-[0.12em] text-fg"
+                      className="misc-fit font-misc mx-auto rounded-md border border-brand-500/30 bg-bg/70 text-fg"
                     >
                       {t}
                     </li>

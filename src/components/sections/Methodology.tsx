@@ -15,6 +15,10 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
+  const pillsRef = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const stackRef = useRef<HTMLOListElement>(null);
+  const railRef = useRef<SVGPathElement>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
   const stId = `metodologia-${useId().replace(/:/g, "")}`;
@@ -47,6 +51,69 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
             }
           },
         });
+
+        const path = pathRef.current;
+        const pills = pillsRef.current;
+        if (path && pills) {
+          const draw = () => {
+            const buttons = Array.from(pills.querySelectorAll<HTMLButtonElement>("[data-step]"));
+            const origin = pills.getBoundingClientRect();
+            if (!buttons.length || origin.width === 0) return;
+            const d = buttons
+              .map((button, index) => {
+                const r = button.getBoundingClientRect();
+                const x = r.left - origin.left + r.width / 2;
+                const y = r.top - origin.top + r.height / 2;
+                return `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+              })
+              .join(" ");
+            path.setAttribute("d", d);
+          };
+          draw();
+          gsap.fromTo(
+            path,
+            { drawSVG: "0% 0%" },
+            {
+              drawSVG: "0% 100%",
+              ease: "none",
+              scrollTrigger: {
+                trigger: wrapper,
+                start: "top top+=72",
+                end: "bottom bottom",
+                scrub: true,
+                invalidateOnRefresh: true,
+                onRefresh: draw,
+              },
+            },
+          );
+        }
+      });
+
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        const stack = stackRef.current;
+        const rail = railRef.current;
+        if (!stack || !rail) return;
+        const build = () => {
+          const height = stack.offsetHeight;
+          rail.setAttribute("d", `M8 4 L8 ${Math.max(8, height - 8)}`);
+        };
+        build();
+        gsap.fromTo(
+          rail,
+          { drawSVG: "0% 0%" },
+          {
+            drawSVG: "0% 100%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: stack,
+              start: "top 75%",
+              end: "bottom 70%",
+              scrub: true,
+              invalidateOnRefresh: true,
+              onRefresh: build,
+            },
+          },
+        );
       });
     },
     { scope: wrapperRef },
@@ -71,7 +138,10 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
             align="center"
           />
 
-          <ol className="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ol ref={stackRef} className="relative mt-14 grid gap-3 pl-6 sm:grid-cols-2 sm:pl-6 lg:grid-cols-3">
+            <svg className="method-rail pointer-events-none absolute bottom-2 left-0 top-2 w-4" aria-hidden>
+              <path ref={railRef} className="method-draw" />
+            </svg>
             {methodology.map((m, i) => (
               <Reveal
                 as="li"
@@ -145,16 +215,21 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
               <span ref={barRef} className="block h-0.5 w-full origin-left scale-x-0 bg-brand-400" />
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Etapas da metodologia">
+            <div ref={pillsRef} className="relative mt-5">
+              <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+                <path ref={pathRef} className="method-draw" />
+              </svg>
+              <div className="relative z-[1] flex flex-wrap gap-2" role="tablist" aria-label="Etapas da metodologia">
               {methodology.map((m, i) => (
                 <button
                   key={m.step}
                   type="button"
                   role="tab"
+                  data-step={m.step}
                   aria-selected={i === active}
                   onClick={() => scrollToStep(i)}
                   className={cn(
-                    "font-misc border px-3 py-1.5 text-[10px] transition-colors sm:text-[11px]",
+                    "misc-tight font-misc border px-3 py-1.5 text-[10px] transition-colors sm:text-[11px]",
                     i === active
                       ? "border-brand-400/70 bg-brand-500/10 text-brand-300"
                       : "border-line text-fg-subtle hover:border-line-strong hover:text-fg",
@@ -163,6 +238,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                   <span className="text-brand-300">{m.step}</span> {m.name}
                 </button>
               ))}
+              </div>
             </div>
 
             <div className="method-panels mt-8">

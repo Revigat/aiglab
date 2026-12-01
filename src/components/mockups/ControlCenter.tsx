@@ -163,12 +163,13 @@ const STEP_MS = 5200;
 
 /* ------------------------------ hooks ------------------------------------ */
 
-function useAnimatedNumber(target: number, duration = 700) {
+function useAnimatedNumber(target: number, duration = 700, fromZero = false) {
   const [value, setValue] = useState(target);
   const fromRef = useRef(target);
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const from = fromRef.current;
+    const pending = fromZero && document.documentElement.classList.contains("intro-pending");
+    const from = pending ? 0 : fromRef.current;
     if (reduced || from === target) {
       fromRef.current = target;
       setValue(target);
@@ -185,7 +186,7 @@ function useAnimatedNumber(target: number, duration = 700) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, duration]);
+  }, [target, duration, fromZero]);
   return value;
 }
 
@@ -236,13 +237,15 @@ function LiveMetric({
   value,
   tone,
   sub,
+  fromZero = false,
 }: {
   label: string;
   value: number;
   tone: "neutral" | "ok" | "warn" | "danger" | "brand";
   sub: string;
+  fromZero?: boolean;
 }) {
-  const v = useAnimatedNumber(value);
+  const v = useAnimatedNumber(value, fromZero ? 1100 : 700, fromZero);
   const color = {
     neutral: "text-fg",
     ok: "text-ok",
@@ -270,7 +273,18 @@ const statusBadge: Record<SystemRow["status"], { status: Status; label: string; 
 
 /* ------------------------------- principal ------------------------------- */
 
-export function ControlCenter({ className }: { className?: string }) {
+const tableCols =
+  "grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-x-3 @2xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)_max-content_max-content]";
+
+export function ControlCenter({
+  className,
+  introCount = false,
+  parallax = true,
+}: {
+  className?: string;
+  introCount?: boolean;
+  parallax?: boolean;
+}) {
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -298,17 +312,18 @@ export function ControlCenter({ className }: { className?: string }) {
     return () => window.clearInterval(id);
   }, [running]);
 
-  const score = useAnimatedNumber(snap.score);
-  const evidence = useAnimatedNumber(snap.evidence);
-  const agentsActive = useAnimatedNumber(snap.agentsActive);
-  const agentsReview = useAnimatedNumber(snap.agentsReview);
-  const controlsPct = useAnimatedNumber(snap.controlsPct);
+  const score = useAnimatedNumber(snap.score, introCount ? 1100 : 700, introCount);
+  const evidence = useAnimatedNumber(snap.evidence, introCount ? 1100 : 700, introCount);
+  const agentsActive = useAnimatedNumber(snap.agentsActive, introCount ? 1100 : 700, introCount);
+  const agentsReview = useAnimatedNumber(snap.agentsReview, introCount ? 1100 : 700, introCount);
+  const controlsPct = useAnimatedNumber(snap.controlsPct, introCount ? 1100 : 700, introCount);
 
   return (
     <div ref={rootRef}>
       <WindowFrame
         title="AI Governance Control Center"
         className={className}
+        parallax={parallax}
         badge={
           <span className="hidden items-center gap-1.5 rounded border border-ok/30 bg-ok/10 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-ok @2xl:inline-flex">
             <span className="size-1.5 animate-pulse-soft rounded-full bg-ok" aria-hidden />
@@ -426,22 +441,23 @@ export function ControlCenter({ className }: { className?: string }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <LiveMetric label="AI Systems" value={snap.systems} tone="brand" sub={snap.systemsSub} />
-              <LiveMetric label="High Risk" value={snap.highRisk} tone="danger" sub={snap.highRiskSub} />
-              <LiveMetric label="Open Issues" value={snap.openIssues} tone="warn" sub={snap.openIssuesSub} />
+            <div data-intro="panel" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <LiveMetric label="AI Systems" value={snap.systems} tone="brand" sub={snap.systemsSub} fromZero={introCount} />
+              <LiveMetric label="High Risk" value={snap.highRisk} tone="danger" sub={snap.highRiskSub} fromZero={introCount} />
+              <LiveMetric label="Open Issues" value={snap.openIssues} tone="warn" sub={snap.openIssuesSub} fromZero={introCount} />
               <LiveMetric
                 label="Incidents"
                 value={snap.incidents}
                 tone={snap.incidents > 2 ? "danger" : "neutral"}
                 sub={snap.incidentsSub}
+                fromZero={introCount}
               />
             </div>
 
-            <div className="mt-3 grid gap-3 @3xl:grid-cols-[1fr_200px]">
+            <div data-intro="panel" className="mt-3 grid gap-3 @3xl:grid-cols-[minmax(0,1fr)_200px]">
               {/* Tabela de sistemas */}
-              <div className="rounded-xl border border-line bg-white/[0.02]">
-                <div className="grid grid-cols-[1fr_100px] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[1fr_80px_84px_100px]">
+              <div className="min-w-0 rounded-xl border border-line bg-white/[0.02]">
+                <div className={cn(tableCols, "border-b border-line px-3.5 py-2 font-misc text-[9px] text-fg-subtle")}>
                   <span>System</span>
                   <span className="hidden @2xl:block">Owner</span>
                   <span className="hidden @2xl:block">Risk</span>
@@ -454,7 +470,8 @@ export function ControlCenter({ className }: { className?: string }) {
                       <li
                         key={s.name}
                         className={cn(
-                          "grid grid-cols-[1fr_100px] items-center gap-2 border-b border-line/60 px-3.5 py-2.5 text-[12px] transition-colors duration-500 last:border-0 @2xl:grid-cols-[1fr_80px_84px_100px]",
+                          tableCols,
+                          "border-b border-line/60 px-3.5 py-2.5 text-[12px] transition-colors duration-500 last:border-0",
                           s.status === "INCIDENT" && "bg-danger/[0.05]",
                           s.status === "EVALUATING" && "bg-brand-500/[0.05]",
                         )}
@@ -484,7 +501,7 @@ export function ControlCenter({ className }: { className?: string }) {
               </div>
 
               {/* Score + agentes */}
-              <div className="grid gap-3">
+              <div data-intro="panel" className="grid gap-3">
                 <div className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-3.5">
                   <ScoreRing value={score} />
                   <div>
@@ -519,7 +536,7 @@ export function ControlCenter({ className }: { className?: string }) {
             </div>
 
             {/* Rodapé de indicadores */}
-            <div className="mt-3 grid gap-2.5 @xl:grid-cols-3">
+            <div data-intro="panel" className="mt-3 grid gap-2.5 @xl:grid-cols-3">
               {[
                 {
                   icon: ShieldCheck,

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { JetBrains_Mono, Michroma, Spline_Sans, Teko } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
+import { basePath } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const teko = Teko({
@@ -77,10 +80,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       className={`${teko.variable} ${michroma.variable} ${spline.variable} ${jetbrains.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       {/* suppressHydrationWarning: extensões e navegadores embutidos injetam atributos no <body> antes do React carregar */}
       <body className="font-body flex min-h-full flex-col bg-bg text-fg" suppressHydrationWarning>
+        <Script id="intro-flag" strategy="beforeInteractive">{`
+          (function () {
+            try {
+              var base = ${JSON.stringify(basePath)};
+              var path = location.pathname.replace(/\\/+$/, "") || "/";
+              var home = path === (base || "/");
+              var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+              var seen = sessionStorage.getItem("aig-intro") === "1";
+              if (home && !reduce && !seen) {
+                document.documentElement.classList.add("intro-pending");
+                setTimeout(function () {
+                  document.documentElement.classList.remove("intro-pending");
+                }, 4000);
+              }
+            } catch (e) {}
+          })();
+        `}</Script>
         <MotionRoot />
+        <ScrollEffects />
         <a
           href="#conteudo"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#04121c]"

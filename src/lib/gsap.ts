@@ -3,9 +3,10 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useGSAP } from "@gsap/react";
 
-/** Registro único. GSAP, ScrollTrigger e SplitText são livres para uso comercial. */
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+/** Registro único. Todos estes plugins são livres para uso comercial. */
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP);
 
-export { gsap, ScrollTrigger, SplitText, useGSAP };
+export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP };

@@ -124,7 +124,7 @@ export default function Page() {
             { stage: "Depois", status: "neutral" as const, label: "roadmap", items: ["AI Evaluation automatizada", "Integrações com gateways e orquestradores", "Self-service SaaS"] },
           ].map((r, i) => (
             <Reveal as="li" key={r.stage} delay={i * 80} className="card p-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-lg font-semibold text-fg">{r.stage}</p>
                 <Badge status={r.status}>{r.label}</Badge>
               </div>
