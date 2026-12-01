@@ -174,7 +174,7 @@ export function Header() {
         )}
       >
         <nav aria-label="Menu mobile" className="px-5 py-4 sm:px-8">
-          <p className="px-2 pb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
+          <p className="px-2 pb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
             Soluções
           </p>
           <ul className="grid gap-1">

@@ -2,6 +2,7 @@ import { ctas } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { NetworkCanvas } from "@/components/ui/NetworkCanvas";
 
 export function FinalCTA({
@@ -27,25 +28,30 @@ export function FinalCTA({
         className="absolute left-1/2 top-1/2 -z-10 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-3xl"
       />
       <Container>
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <h2 className="text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-fg sm:text-4xl lg:text-5xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <SplitHeadline
+            as="h2"
+            className="font-display text-[2.5rem] text-fg sm:text-6xl lg:text-[5.4rem]"
+          >
             {title}
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted">
-            {text}
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={primary.href} size="lg" arrow className="w-full sm:w-auto">
-              {primary.label}
-            </Button>
-            <Button href={secondary.href} size="lg" variant="secondary" className="w-full sm:w-auto">
-              {secondary.label}
-            </Button>
-          </div>
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-subtle">
-            Identificamos · Avaliamos · Controlamos · Monitoramos · Evidenciamos · Resolvemos
-          </p>
-        </Reveal>
+          </SplitHeadline>
+          <Reveal>
+            <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted">
+              {text}
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button href={primary.href} size="lg" arrow className="w-full sm:w-auto">
+                {primary.label}
+              </Button>
+              <Button href={secondary.href} size="lg" variant="secondary" className="w-full sm:w-auto">
+                {secondary.label}
+              </Button>
+            </div>
+            <p className="font-misc mt-6 text-[11px] text-fg-subtle">
+              Identificamos · Avaliamos · Controlamos · Monitoramos · Evidenciamos · Resolvemos
+            </p>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );

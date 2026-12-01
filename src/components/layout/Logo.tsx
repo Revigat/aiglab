@@ -25,7 +25,7 @@ export function LogoMark({ className, priority = false }: { className?: string; 
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-baseline gap-1.5 leading-none text-fg", className)}>
-      <span className="font-extrabold tracking-tight">{site.wordmark.strong}</span>
+      <span className="font-bold tracking-tight">{site.wordmark.strong}</span>
       <span className="font-light tracking-normal">{site.wordmark.light}</span>
     </span>
   );
@@ -53,7 +53,7 @@ export function Logo({
       <span className={cn("flex-col leading-none", markOnlyOnMobile ? "hidden sm:flex" : "flex")}>
         <Wordmark className="text-[19px]" />
         {!compact && (
-          <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-fg-subtle">
+          <span className="font-misc mt-1 text-[8px] text-fg-subtle">
             {site.tagline}
           </span>
         )}

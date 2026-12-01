@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps, type CSSProperties } from "react";
+import { useRef, type ComponentProps, type CSSProperties, type ElementType } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type Props = ComponentProps<"div"> & {
@@ -9,8 +10,8 @@ type Props = ComponentProps<"div"> & {
 };
 
 /**
- * Revela o conteúdo com um fade/slide suave ao entrar na viewport.
- * Respeita prefers-reduced-motion via CSS.
+ * Fade curto com deslocamento vertical. Filhos diretos entram em sequência.
+ * Uma vez só. Sem movimento quando o usuário prefere redução de animação.
  */
 export function Reveal({
   delay = 0,
@@ -20,43 +21,51 @@ export function Reveal({
   children,
   ...props
 }: Props) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // Conteúdo já dentro do viewport aparece imediatamente (sem depender do observer)
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      el.classList.add("is-visible");
-      return;
-    }
-    if (typeof IntersectionObserver === "undefined") {
-      el.classList.add("is-visible");
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  useGSAP(
+    () => {
+      const root = ref.current;
+      if (!root) return;
 
-  const Component = Tag as "div";
+      const kids = Array.from(root.children);
+      const targets: Element[] = kids.length > 0 ? kids : [root];
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(targets, { autoAlpha: 1, y: 0, clearProps: "opacity,visibility,transform" });
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          targets,
+          { autoAlpha: 0, y: 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            stagger: kids.length > 1 ? 0.08 : 0,
+            delay: delay / 1000,
+            scrollTrigger: {
+              trigger: root,
+              start: "top 88%",
+              once: true,
+            },
+          },
+        );
+      });
+    },
+    { scope: ref, dependencies: [delay] },
+  );
+
+  const Component = Tag as ElementType;
   return (
     <Component
       ref={ref as React.Ref<HTMLDivElement>}
       data-reveal
       className={cn(className)}
-      style={{ ...(style ?? {}), "--reveal-delay": `${delay}ms` } as CSSProperties}
+      style={style as CSSProperties}
       {...props}
     >
       {children}

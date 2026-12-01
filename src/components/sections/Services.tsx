@@ -40,10 +40,10 @@ export function Services() {
               )}
             >
               <Reveal className={cn("lg:col-span-5", reverse && "lg:order-2")}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-300">
+                <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-brand-300">
                   {s.eyebrow}
                 </p>
-                <h3 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl lg:text-[2.1rem]">
+                <h3 className="font-display mt-4 text-balance text-[2.15rem] text-fg sm:text-[2.7rem]">
                   {s.headline}
                 </h3>
                 <p className="mt-4 text-pretty leading-relaxed text-fg-muted">{s.description}</p>

@@ -61,9 +61,12 @@ export function ServicePage({ c }: { c: ServiceContent }) {
         />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.scope.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={(i % 3) * 70} className="card card-hover p-5">
-              <span className="font-mono text-[10px] text-brand-300">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-[16px] font-semibold tracking-tight text-fg">{s.title}</h3>
+            <Reveal as="li" key={s.title} delay={(i % 3) * 70} className="feature-card card card-hover p-5">
+              <span className="feature-num font-misc text-[10px] text-brand-300">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="feature-title mt-2 text-[16px] font-semibold tracking-tight text-fg">
+                {s.title}
+                <span className="feature-line" aria-hidden />
+              </h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-fg-muted">{s.desc}</p>
             </Reveal>
           ))}
@@ -83,7 +86,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
           <ol className="grid gap-3 lg:col-span-7">
             {c.steps.map((s, i) => (
               <Reveal as="li" key={s.name} delay={i * 60} className="flex gap-4 rounded-xl border border-line bg-white/[0.02] p-5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-brand-500/30 bg-brand-500/10 font-mono text-sm text-brand-300">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-brand-500/30 bg-brand-500/10 font-misc text-sm text-brand-300">
                   {i + 1}
                 </span>
                 <div>

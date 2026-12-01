@@ -22,7 +22,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-300",
+        "inline-flex max-w-full items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-center font-misc text-[10px] text-brand-300 sm:text-[11px]",
         className,
       )}
     >
@@ -52,10 +52,10 @@ export function SectionHeading({
       {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
       <Tag
         className={cn(
-          "text-balance font-semibold tracking-tight text-fg",
+          "text-balance font-display text-fg",
           Tag === "h1"
-            ? "text-4xl sm:text-5xl lg:text-6xl leading-[1.05]"
-            : "text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1]",
+            ? "text-[2.75rem] sm:text-6xl lg:text-[5.25rem]"
+            : "text-[2.15rem] sm:text-[2.85rem] lg:text-[3.6rem]",
         )}
       >
         {title}

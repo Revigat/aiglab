@@ -29,7 +29,7 @@ export default function Page() {
                 <Eyebrow>Diagnóstico gratuito</Eyebrow>
               </Reveal>
               <Reveal delay={80}>
-                <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-fg sm:text-5xl">
+                <h1 className="font-display mt-5 text-balance text-[2.6rem] text-fg sm:text-5xl lg:text-[4.2rem]">
                   Qual é o nível de maturidade da sua IA?
                 </h1>
               </Reveal>
@@ -40,13 +40,13 @@ export default function Page() {
                 </p>
               </Reveal>
               <Reveal delay={240} className="mt-8">
-                <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Escala</p>
+                <p className="mb-3 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Escala</p>
                 <ol className="grid gap-1.5">
                   {maturityLevels.map((l) => (
                     <li key={l.level} className="flex items-center gap-3 text-[13.5px]">
                       <span
                         className={cn(
-                          "grid size-6 shrink-0 place-items-center rounded-md border font-mono text-[11px]",
+                          "grid size-6 shrink-0 place-items-center rounded-md border font-misc text-[11px]",
                           l.level === 5 ? "border-brand-500/40 bg-brand-500/15 text-brand-300" : "border-line text-fg-subtle",
                         )}
                       >

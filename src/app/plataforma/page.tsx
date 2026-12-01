@@ -93,8 +93,8 @@ export default function Page() {
             return (
               <article key={s.eyebrow} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <Reveal className={reverse ? "lg:col-span-5 lg:order-2" : "lg:col-span-5"}>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-300">{s.eyebrow}</p>
-                  <h2 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl">
+                  <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-brand-300">{s.eyebrow}</p>
+                  <h2 className="font-display mt-4 text-balance text-[2.1rem] text-fg sm:text-[2.8rem]">
                     {s.title}
                   </h2>
                   <p className="mt-4 leading-relaxed text-fg-muted">{s.desc}</p>

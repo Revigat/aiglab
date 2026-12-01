@@ -45,7 +45,7 @@ export function Maturity() {
               >
                 <span
                   className={cn(
-                    "grid size-11 place-items-center rounded-lg border font-mono text-lg font-semibold",
+                    "grid size-11 place-items-center rounded-lg border font-misc text-lg font-semibold",
                     i === maturityLevels.length - 1
                       ? "border-brand-400/50 bg-brand-500/20 text-brand-300"
                       : "border-line bg-bg text-fg-muted",
@@ -55,7 +55,7 @@ export function Maturity() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15px] font-semibold text-fg">
-                    <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+                    <span className="mr-2 font-misc text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
                       Nível {l.level}
                     </span>
                     {l.name}

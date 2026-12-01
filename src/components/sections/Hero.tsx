@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { ControlCenter } from "@/components/mockups/ControlCenter";
 import { NetworkCanvas } from "@/components/ui/NetworkCanvas";
 import { LogoMark, Wordmark } from "@/components/layout/Logo";
@@ -24,19 +25,20 @@ export function Hero() {
           <Reveal className="flex flex-col items-center">
             <LogoMark className="size-24 sm:size-28" priority />
             <Wordmark className="mt-3 text-3xl sm:text-4xl" />
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-subtle sm:text-[11px]">
+            <p className="font-misc mt-3 text-[10px] text-fg-subtle sm:text-[11px]">
               Governança de Inteligência Artificial
             </p>
           </Reveal>
           <Reveal delay={60} className="mt-8">
             <Eyebrow>AI Governance · Risk · Agentes</Eyebrow>
           </Reveal>
-          <Reveal delay={120}>
-            <h1 className="mt-6 text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-fg sm:text-4xl lg:text-[3.25rem]">
-              Sua empresa usa IA.{" "}
-              <span className="text-gradient">Mas consegue provar que ela está sob controle?</span>
-            </h1>
-          </Reveal>
+          <SplitHeadline
+            as="h1"
+            className="font-display text-glow mt-6 text-[2.55rem] text-fg sm:text-[3.4rem] lg:text-[4.5rem]"
+          >
+            Sua empresa usa IA.{" "}
+            <span className="text-brand-300">Mas consegue provar que ela está sob controle?</span>
+          </SplitHeadline>
           <Reveal delay={160}>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted sm:text-xl">
               Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
@@ -52,7 +54,7 @@ export function Hero() {
             </Button>
           </Reveal>
           <Reveal delay={320}>
-            <ol className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-subtle">
+            <ol className="font-misc mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[10px] text-fg-subtle sm:text-[11px]">
               {method.map((m, i) => (
                 <li key={m} className="flex items-center gap-2">
                   <span className={i === 0 ? "text-brand-300" : ""}>{m}</span>
@@ -73,7 +75,7 @@ export function Hero() {
             className="absolute -inset-x-10 top-10 -z-10 h-[70%] rounded-full bg-brand-500/10 blur-3xl"
           />
           <ControlCenter />
-          <p className="mt-4 text-center font-mono text-[10.5px] uppercase tracking-[0.16em] text-fg-subtle">
+          <p className="font-misc mt-4 text-center text-[10px] text-fg-subtle">
             Interface demonstrativa da plataforma em desenvolvimento · dados fictícios
           </p>
         </Reveal>

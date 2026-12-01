@@ -52,7 +52,7 @@ export function Sectors() {
               <div className="flex items-center justify-between">
                 <Icon className="size-5 text-fg-muted transition-colors group-hover:text-brand-300" aria-hidden />
                 {s.highImpact && (
-                  <span className="rounded border border-warn/30 bg-warn/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-warn">
+                  <span className="rounded border border-warn/30 bg-warn/10 px-1.5 py-0.5 font-misc text-[9px] uppercase tracking-wider text-warn">
                     decide sobre pessoas
                   </span>
                 )}

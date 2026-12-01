@@ -9,7 +9,7 @@ export default function NotFound() {
       <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
       <Container className="text-center">
         <Eyebrow>Erro 404</Eyebrow>
-        <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+        <h1 className="font-display mt-6 text-balance text-[2.7rem] text-fg sm:text-6xl">
           Página não identificada no inventário.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-fg-muted">

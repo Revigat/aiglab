@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { roles, validateLead, type FieldErrors, type LeadPayload, type LeadSource } from "@/lib/leads";
 import { Checkbox, Input, Label, Select, Textarea } from "./Field";
 
@@ -35,6 +36,8 @@ type Props = {
   assessment?: LeadPayload["assessment"];
   successTitle?: string;
   successText?: string;
+  /** Painel escuro da página de contato. */
+  variant?: "default" | "drawer";
 };
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -58,6 +61,7 @@ export function LeadForm({
   assessment,
   successTitle = "Recebemos sua solicitação.",
   successText = "Um especialista entrará em contato em até 1 dia útil pelo e-mail informado.",
+  variant = "default",
 }: Props) {
   const [values, setValues] = useState({
     name: "",
@@ -126,7 +130,7 @@ export function LeadForm({
         className="rounded-2xl border border-ok/30 bg-ok/[0.06] p-6 sm:p-8"
       >
         <CheckCircle2 className="size-8 text-ok" aria-hidden />
-        <p className="mt-4 text-xl font-semibold tracking-tight text-fg">{successTitle}</p>
+        <p className="font-display mt-4 text-[2.2rem] text-fg">{successTitle}</p>
         <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{successText}</p>
         <p className="mt-4 text-sm text-fg-subtle">
           Enquanto isso, você pode conhecer nossa{" "}
@@ -146,7 +150,7 @@ export function LeadForm({
   const id = (k: string) => `${source}-${k}`;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
+    <form onSubmit={onSubmit} noValidate className="grid gap-5">
       {/* honeypot */}
       <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden>
         <label htmlFor={id("website")}>Website</label>
@@ -214,7 +218,7 @@ export function LeadForm({
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder="voce@empresa.com.br"
+            placeholder="você@empresa.com.br"
             value={values.email}
             onChange={(e) => set("email", e.target.value)}
             error={errors.email}
@@ -294,7 +298,9 @@ export function LeadForm({
             submitLabel
           )}
         </Button>
-        <p className="text-xs text-fg-subtle">Sem spam. Sem compromisso. Resposta em até 1 dia útil.</p>
+        <p className={cn("text-xs text-fg-subtle", variant === "drawer" && "font-misc text-[10px]")}>
+          Sem spam. Sem compromisso. Resposta em até 1 dia útil.
+        </p>
       </div>
     </form>
   );

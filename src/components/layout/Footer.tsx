@@ -36,10 +36,10 @@ export function Footer() {
       <Container className="py-14 lg:py-16">
         <div className="mb-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface/60 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300">
+            <p className="font-misc text-[11px] uppercase tracking-[0.14em] text-brand-300">
               Comece pelo diagnóstico
             </p>
-            <p className="mt-2 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+            <p className="font-display mt-3 text-[1.85rem] text-fg sm:text-[2.3rem]">
               Descubra em minutos onde a sua IA está sem controle.
             </p>
           </div>
@@ -60,13 +60,13 @@ export function Footer() {
               Encontramos problemas em sistemas de IA, avaliamos os riscos, implementamos controles e
               criamos evidências técnicas de que esses sistemas estão sob controle.
             </p>
-            <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-subtle">
+            <p className="mt-5 font-misc text-[11px] uppercase tracking-[0.16em] text-fg-subtle">
               Identificar · Avaliar · Controlar · Monitorar · Evidenciar · Melhorar
             </p>
           </div>
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="lg:col-span-2 lg:first:col-span-3">
-              <p className="mb-3 text-sm font-semibold text-fg">{col.title}</p>
+              <p className="font-misc mb-3 text-[11px] text-fg-subtle">{col.title}</p>
               <ul className="grid gap-2">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -82,7 +82,7 @@ export function Footer() {
             </nav>
           ))}
           <div className="lg:col-span-2">
-            <p className="mb-3 text-sm font-semibold text-fg">Contato</p>
+            <p className="font-misc mb-3 text-[11px] text-fg-subtle">Contato</p>
             <ul className="grid gap-2 text-sm text-fg-muted">
               <li>
                 <a href={`mailto:${site.email}`} className="hover:text-fg">

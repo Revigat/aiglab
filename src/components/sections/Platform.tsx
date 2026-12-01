@@ -36,17 +36,20 @@ export function Platform({ compact = false }: { compact?: boolean }) {
             as="li"
             key={m.code}
             delay={(i % 4) * 60}
-            className="card card-hover group relative overflow-hidden p-5"
+            className="feature-card card card-hover group relative overflow-hidden p-5"
           >
             <div className="flex items-center justify-between">
-              <span className="rounded-md border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.14em] text-brand-300">
+              <span className="font-misc rounded-md border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-[10px] text-brand-300">
                 {m.code}
               </span>
-              <span className="font-mono text-[10px] text-fg-subtle">
+              <span className="feature-num font-misc text-[10px] text-fg-subtle">
                 {String(i + 1).padStart(2, "0")} / {platformModules.length}
               </span>
             </div>
-            <h3 className="mt-4 text-[17px] font-semibold tracking-tight text-fg">{m.name}</h3>
+            <h3 className="feature-title mt-4 text-[17px] font-semibold tracking-tight text-fg">
+              {m.name}
+              <span className="feature-line" aria-hidden />
+            </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{m.desc}</p>
           </Reveal>
         ))}

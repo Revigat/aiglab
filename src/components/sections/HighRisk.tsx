@@ -47,14 +47,17 @@ export function HighRisk() {
 
       <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {criteria.map((c, i) => (
-          <Reveal as="li" key={c.title} delay={(i % 5) * 60} className="card card-hover group flex flex-col p-5">
+          <Reveal as="li" key={c.title} delay={(i % 5) * 60} className="feature-card card card-hover group flex flex-col p-5">
             <div className="flex items-center justify-between">
               <span className="grid size-9 place-items-center rounded-lg border border-line bg-white/[0.03] text-fg-muted transition-colors group-hover:border-warn/40 group-hover:text-warn">
                 <c.icon className="size-4" aria-hidden />
               </span>
-              <span className="font-mono text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+              <span className="feature-num font-misc text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <h3 className="mt-4 text-[15px] font-semibold leading-snug text-fg">{c.title}</h3>
+            <h3 className="feature-title mt-4 text-[15px] font-semibold leading-snug text-fg">
+              {c.title}
+              <span className="feature-line" aria-hidden />
+            </h3>
             <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{c.desc}</p>
           </Reveal>
         ))}

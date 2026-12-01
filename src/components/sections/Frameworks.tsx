@@ -22,7 +22,7 @@ export function Frameworks() {
             className="card card-hover flex flex-col p-5"
           >
             <BookOpenCheck className="size-4 text-brand-300" aria-hidden />
-            <h3 className="mt-4 font-mono text-[13px] font-semibold tracking-wide text-fg">{f.name}</h3>
+            <h3 className="mt-4 font-misc text-[13px] font-semibold tracking-wide text-fg">{f.name}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{f.desc}</p>
           </Reveal>
         ))}
