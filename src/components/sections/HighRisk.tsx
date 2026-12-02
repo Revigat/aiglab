@@ -52,7 +52,7 @@ export function HighRisk() {
               <span className="grid size-9 place-items-center rounded-lg border border-line bg-white/[0.03] text-fg-muted transition-colors group-hover:border-warn/40 group-hover:text-warn">
                 <c.icon className="size-4" aria-hidden />
               </span>
-              <span className="feature-num font-misc text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+              <span className="feature-num font-misc text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
             </div>
             <h3 className="feature-title mt-4 text-[15px] font-semibold leading-snug text-fg">
               {c.title}

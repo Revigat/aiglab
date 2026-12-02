@@ -15,7 +15,8 @@
   /* Texto */
   --color-fg: #e6ecf5;
   --color-fg-muted: #9aa8bd;
-  --color-fg-subtle: #6b7891;
+  /* #7a87a0: 5.5:1 sobre #05080f e ainda AA nas superfícies elevadas (margem sobre 4.5:1). */
+  --color-fg-subtle: #7a87a0;
 
   /* Marca */
   --color-brand-300: #7dd3fc;
@@ -147,10 +148,19 @@ body {
   justify-self: start;
   align-self: center;
   white-space: nowrap;
-  font-size: 8px;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  padding: 0.14rem 0.42rem;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  padding: 0.12rem 0.38rem;
+}
+/* Texto longo no badge: quebra dentro do cartão em vez de estourar a borda. */
+.font-misc.misc-fit.misc-wrap {
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Frases curtas em chip: podem quebrar dentro do cartão, sem estourar a borda. */
@@ -159,9 +169,9 @@ body {
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  font-size: 8px;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
   text-align: center;
 }
 
@@ -171,6 +181,16 @@ body {
   width: max-content;
   max-width: 100%;
   justify-self: start;
+}
+
+/* Tagline do logo: 12px, quebra em duas linhas para não estourar o header. */
+.font-misc.logo-tagline {
+  display: block;
+  max-width: 11.5rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }
 
 textarea.font-misc,
@@ -350,16 +370,19 @@ textarea.font-misc,
     0 0 120px -40px rgba(56, 189, 248, 0.25);
 }
 
-/* Reveal: esconde só até o GSAP entrar. Redução de movimento mostra o conteúdo parado. */
+/*
+  Reveal: esconde só com JS (html.js, definido no <head>) e só até o GSAP entrar.
+  Sem script o conteúdo fica visível. Redução de movimento mostra tudo parado.
+*/
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] > *,
-  [data-reveal]:not(:has(> *)) {
+  html.js [data-reveal] > *,
+  html.js [data-reveal]:not(:has(> *)) {
     opacity: 0;
   }
-  [data-split] {
+  html.js [data-split] {
     opacity: 0;
   }
-  [data-split].is-ready {
+  html.js [data-split].is-ready {
     opacity: 1;
   }
 }
@@ -509,7 +532,7 @@ textarea.font-misc,
 .contact-drawer button[type="submit"] {
   font-family: "Eurostile", "Eurostile Bold", var(--font-michroma), "Michroma", sans-serif;
   font-weight: 400;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   line-height: 1.15;
   text-transform: uppercase;
@@ -518,10 +541,9 @@ textarea.font-misc,
   max-width: 100%;
 }
 
-/* Intro da home: esconde só o hero, e só antes da sequência. O texto entra em seguida. */
-html.intro-pending [data-hero] [data-intro] {
-  opacity: 0;
-}
+/*
+  A intro não esconde o hero. O texto nasce visível (LCP) e o GSAP só anima transform.
+*/
 .intro-skip {
   display: none;
 }

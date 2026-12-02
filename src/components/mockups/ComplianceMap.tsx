@@ -27,13 +27,13 @@ export function ComplianceMap({ className }: { className?: string }) {
             { l: "Gaps abertos", v: "9", c: "text-danger" },
           ].map((m) => (
             <div key={m.l} className="rounded-lg border border-line bg-white/[0.02] px-3 py-2.5">
-              <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle">{m.l}</p>
+              <p className="truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{m.l}</p>
               <p data-count={m.v} className={cn("mt-1 font-mono text-xl font-semibold tabular-nums", m.c)}>{m.v}</p>
             </div>
           ))}
         </div>
         <div className="rounded-xl border border-line bg-white/[0.02]">
-          <div className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
+          <div className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
             <span className="hidden @2xl:block">Referência</span>
             <span>Requisito</span>
             <span className="hidden @2xl:block">Controle</span>
@@ -43,10 +43,10 @@ export function ComplianceMap({ className }: { className?: string }) {
           <ul>
             {rows.map((r) => (
               <li key={r.req} className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line/60 px-3.5 py-2.5 text-[12px] last:border-0 @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
-                <span className="hidden font-mono text-[10.5px] text-brand-300 @2xl:block">{r.ref}</span>
+                <span className="hidden font-mono text-xs text-brand-300 @2xl:block">{r.ref}</span>
                 <div className="min-w-0">
                   <p className="truncate text-fg">{r.req}</p>
-                  <p className="truncate font-mono text-[10px] text-fg-subtle @2xl:hidden">{r.ref} · {r.control}</p>
+                  <p className="truncate font-mono text-xs text-fg-subtle @2xl:hidden">{r.ref} · {r.control}</p>
                 </div>
                 <span className="hidden truncate text-fg-muted @2xl:block">{r.control}</span>
                 <span className="hidden font-mono text-fg-muted @2xl:block">{r.evidence}</span>

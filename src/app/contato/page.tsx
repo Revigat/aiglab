@@ -33,7 +33,7 @@ export default function Page() {
               </Suspense>
 
               <Reveal delay={240} className="mt-10 grid gap-4">
-                <p className="font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">O que acontece depois</p>
+                <p className="font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">O que acontece depois</p>
                 <ol className="grid gap-3">
                   {[
                     "Um especialista analisa o contexto e responde em até 1 dia útil.",
@@ -41,7 +41,7 @@ export default function Page() {
                     "Proposta de diagnóstico ou escopo, com etapas, prazos e entregáveis.",
                   ].map((s, i) => (
                     <li key={s} className="flex gap-3 text-[14.5px] text-fg-muted">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-md border border-brand-500/30 bg-brand-500/10 font-misc text-[11px] text-brand-300">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-md border border-brand-500/30 bg-brand-500/10 font-misc text-xs text-brand-300">
                         {i + 1}
                       </span>
                       {s}

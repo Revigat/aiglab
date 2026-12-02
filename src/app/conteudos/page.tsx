@@ -83,11 +83,11 @@ export default function Page() {
             </div>
           </div>
           <div className="rounded-xl border border-line bg-white/[0.02] p-5 lg:col-span-5">
-            <p className="font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Neste guia</p>
+            <p className="font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">Neste guia</p>
             <ol className="mt-3 grid gap-2">
               {["Descoberta técnica: onde a IA se esconde", "Entrevistas com áreas em 5 perguntas", "Critérios de classificação inicial", "AI Passport: o mínimo viável", "Do inventário ao Risk Engine"].map((t, i) => (
                 <li key={t} className="flex items-center gap-3 text-[14px] text-fg">
-                  <span className="font-misc text-[11px] text-brand-300">{String(i + 1).padStart(2, "0")}</span> {t}
+                  <span className="font-misc text-xs text-brand-300">{String(i + 1).padStart(2, "0")}</span> {t}
                 </li>
               ))}
             </ol>
@@ -102,16 +102,16 @@ export default function Page() {
               return (
                 <Reveal as="li" key={it.title} delay={(i % 4) * 60} className="card card-hover group flex flex-col p-5">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-misc text-[10.5px] uppercase tracking-[0.14em] text-brand-300">
+                    <span className="inline-flex items-center gap-1.5 font-misc text-xs uppercase tracking-[0.14em] text-brand-300">
                       <Icon className="size-3.5" aria-hidden /> {it.type}
                     </span>
-                    <span className="font-misc text-[10px] text-fg-subtle">{it.read}</span>
+                    <span className="font-misc text-xs text-fg-subtle">{it.read}</span>
                   </div>
                   <h3 className="mt-4 text-[16px] font-semibold leading-snug tracking-tight text-fg">{it.title}</h3>
                   <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-fg-muted">{it.desc}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {it.tags.map((t) => (
-                      <span key={t} className="rounded border border-line px-1.5 py-0.5 text-[10.5px] text-fg-subtle">
+                      <span key={t} className="rounded border border-line px-1.5 py-0.5 text-xs text-fg-subtle">
                         {t}
                       </span>
                     ))}

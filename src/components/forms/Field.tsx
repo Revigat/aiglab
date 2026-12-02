@@ -6,7 +6,7 @@ const inputBase =
 
 export function Label({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="font-misc mb-2 block text-[11px] text-fg-subtle">
+    <label htmlFor={htmlFor} className="font-misc mb-2 block text-xs text-fg-subtle">
       {children}
       {optional && <span className="ml-1.5 text-xs font-normal text-fg-subtle">(opcional)</span>}
     </label>

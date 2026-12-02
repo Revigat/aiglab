@@ -55,7 +55,7 @@ export function Maturity() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15px] font-semibold text-fg">
-                    <span className="mr-2 font-misc text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+                    <span className="mr-2 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
                       Nível {l.level}
                     </span>
                     {l.name}

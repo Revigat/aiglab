@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
+import { CheckCircle2, Loader2, AlertTriangle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,7 @@ type Props = {
   variant?: "default" | "drawer";
 };
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "mailto" | "error";
 
 const topics = [
   { value: "diagnostico", label: "Diagnóstico de IA" },
@@ -101,11 +101,10 @@ export function LeadForm({
     }
     setStatus("submitting");
 
-    // Sem backend (site estático): envia a um endpoint configurado (Formspree, Make, Zapier, CRM)
-    // ou, na ausência dele, abre o e-mail do visitante já preenchido.
+    // Sem endpoint no build: abre o cliente de e-mail. Isso não confirma recebimento.
     if (!LEAD_ENDPOINT) {
       window.location.href = buildMailto(payload);
-      setStatus("success");
+      setStatus("mailto");
       return;
     }
     try {
@@ -120,6 +119,23 @@ export function LeadForm({
       setServerError("Não foi possível enviar agora. Tente novamente ou escreva para " + site.email + ".");
       setStatus("error");
     }
+  }
+
+  if (status === "mailto") {
+    return (
+      <div role="status" aria-live="polite" className="rounded-2xl border border-line bg-white/[0.03] p-6 sm:p-8">
+        <Mail className="size-8 text-brand-300" aria-hidden />
+        <p className="font-display mt-4 text-[2.2rem] text-fg">Seu aplicativo de e-mail foi aberto.</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
+          A solicitação ainda não foi enviada. Conclua o envio no aplicativo que acabou de abrir. Se nada abrir,
+          escreva para{" "}
+          <a href={`mailto:${site.email}`} className="text-brand-300 underline-offset-4 hover:underline">
+            {site.email}
+          </a>
+          .
+        </p>
+      </div>
+    );
   }
 
   if (status === "success") {
@@ -298,7 +314,7 @@ export function LeadForm({
             submitLabel
           )}
         </Button>
-        <p className={cn("text-xs text-fg-subtle", variant === "drawer" && "font-misc text-[10px]")}>
+        <p className={cn("text-xs text-fg-subtle", variant === "drawer" && "font-misc")}>
           Sem spam. Sem compromisso. Resposta em até 1 dia útil.
         </p>
       </div>

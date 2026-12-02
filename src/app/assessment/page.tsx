@@ -40,13 +40,13 @@ export default function Page() {
                 </p>
               </Reveal>
               <Reveal delay={240} className="mt-8">
-                <p className="mb-3 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Escala</p>
+                <p className="mb-3 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">Escala</p>
                 <ol className="grid gap-1.5">
                   {maturityLevels.map((l) => (
                     <li key={l.level} className="flex items-center gap-3 text-[13.5px]">
                       <span
                         className={cn(
-                          "grid size-6 shrink-0 place-items-center rounded-md border font-misc text-[11px]",
+                          "grid size-6 shrink-0 place-items-center rounded-md border font-misc text-xs",
                           l.level === 5 ? "border-brand-500/40 bg-brand-500/15 text-brand-300" : "border-line text-fg-subtle",
                         )}
                       >

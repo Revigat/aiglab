@@ -44,7 +44,7 @@ export function AssessmentWizard() {
   if (stage === "intro") {
     return (
       <div className="window p-6 sm:p-10">
-        <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-brand-300">
+        <p className="font-misc text-xs uppercase tracking-[0.16em] text-brand-300">
           Assessment preliminar · 17 perguntas · ~4 minutos
         </p>
         <h2 ref={headingRef} tabIndex={-1} className="font-display mt-4 text-[2.1rem] text-fg sm:text-[2.6rem]">
@@ -75,13 +75,13 @@ export function AssessmentWizard() {
     return (
       <div className="window p-6 sm:p-10">
         <div className="flex items-center justify-between gap-4">
-          <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-fg-subtle">
+          <p className="font-misc text-xs uppercase tracking-[0.16em] text-fg-subtle">
             Pergunta {index + 1} de {total} ·{" "}
             <span className={q.kind === "exposure" ? "text-warn" : "text-brand-300"}>
               {q.kind === "exposure" ? "exposição" : "controle"}
             </span>
           </p>
-          <span className="font-misc text-[11px] text-fg-subtle">{progress}%</span>
+          <span className="font-misc text-xs text-fg-subtle">{progress}%</span>
         </div>
         <div className="bar mt-3" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="Progresso do assessment">
           <span className="bg-brand-400 transition-[width] duration-300" style={{ width: `${progress}%` }} />
@@ -151,7 +151,7 @@ export function AssessmentWizard() {
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       <div className="window p-6 sm:p-8 lg:col-span-7">
-        <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-brand-300">
+        <p className="font-misc text-xs uppercase tracking-[0.16em] text-brand-300">
           Seu nível preliminar de maturidade em IA
         </p>
         <div className="mt-5 flex flex-wrap items-end gap-6">
@@ -214,7 +214,7 @@ export function AssessmentWizard() {
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
-            <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-2 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Principais lacunas
             </p>
             <ul className="grid gap-1.5">
@@ -228,14 +228,14 @@ export function AssessmentWizard() {
             </ul>
           </div>
           <div>
-            <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-2 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               O que priorizar
             </p>
             <ol className="grid gap-1.5">
               {r.priorities.length === 0 && <li className="text-sm text-fg-muted">Manter monitoramento e evidências atualizadas.</li>}
               {r.priorities.map((p, i) => (
                 <li key={p} className="flex items-start gap-2 text-[13.5px] text-fg">
-                  <span className="font-misc text-[11px] text-brand-300">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-misc text-xs text-brand-300">{String(i + 1).padStart(2, "0")}</span>
                   {p}
                 </li>
               ))}
@@ -261,7 +261,7 @@ export function AssessmentWizard() {
       </div>
 
       <div className="card p-6 sm:p-8 lg:col-span-5">
-        <p className="font-misc text-[11px] uppercase tracking-[0.16em] text-brand-300">Diagnóstico detalhado</p>
+        <p className="font-misc text-xs uppercase tracking-[0.16em] text-brand-300">Diagnóstico detalhado</p>
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-fg">Receba o diagnóstico completo por e-mail.</h3>
         <p className="mt-2 text-sm leading-relaxed text-fg-muted">
           Enviamos a leitura das suas respostas, as lacunas por etapa da metodologia e uma proposta de

@@ -133,7 +133,7 @@ export function EvidenceTimeline({ className }: { className?: string }) {
               <div className="min-w-0 flex-1 rounded-xl border border-line/70 bg-white/[0.015] px-4 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <p className="text-[13px] font-medium text-fg">{e.title}</p>
-                  <span className="font-mono text-[10px] text-fg-subtle">
+                  <span className="font-mono text-xs text-fg-subtle">
                     {e.date} · {e.ref}
                   </span>
                 </div>

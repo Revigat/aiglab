@@ -23,7 +23,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 whitespace-normal rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-center font-misc text-[10px] text-brand-300 sm:text-[11px]",
+        "inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 whitespace-normal rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-center font-misc text-xs text-brand-300 sm:text-xs",
         className,
       )}
     >

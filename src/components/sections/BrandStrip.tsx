@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
+import { loadScrollTrigger, scheduleAfterPaint } from "@/lib/gsap";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 const phrases = [
@@ -17,33 +17,42 @@ export function BrandStrip() {
   const items = [...phrases, ...phrases];
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const list = root.current?.querySelector("ul");
-      if (!list) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tween = gsap.to(list, {
-          xPercent: -50,
-          duration: 36,
-          ease: "none",
-          repeat: -1,
+  useEffect(() => {
+    let cancelled = false;
+    let revert: (() => void) | undefined;
+    const cancel = scheduleAfterPaint(() => {
+      void loadScrollTrigger().then(({ gsap, ScrollTrigger }) => {
+        const list = root.current?.querySelector("ul");
+        if (cancelled || !list) return;
+        const mm = gsap.matchMedia();
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          const tween = gsap.to(list, {
+            xPercent: -50,
+            duration: 36,
+            ease: "none",
+            repeat: -1,
+          });
+          let scale = 0.8;
+          ScrollTrigger.create({
+            start: 0,
+            end: "max",
+            onUpdate: (self) => {
+              const speed = Math.abs(self.getVelocity());
+              const target = gsap.utils.clamp(0.45, 3.2, 0.75 + speed / 2800);
+              scale += (target - scale) * 0.12;
+              tween.timeScale(scale);
+            },
+          });
         });
-        let scale = 0.8;
-        ScrollTrigger.create({
-          start: 0,
-          end: "max",
-          onUpdate: (self) => {
-            const speed = Math.abs(self.getVelocity());
-            const target = gsap.utils.clamp(0.45, 3.2, 0.75 + speed / 2800);
-            scale += (target - scale) * 0.12;
-            tween.timeScale(scale);
-          },
-        });
+        revert = () => mm.revert();
       });
-    },
-    { scope: root },
-  );
+    });
+    return () => {
+      cancelled = true;
+      cancel();
+      revert?.();
+    };
+  }, []);
 
   return (
     <div
@@ -69,9 +78,9 @@ export function BrandStatement() {
     <section className="relative overflow-hidden py-16 sm:py-20">
       <div aria-hidden className="dots-bg absolute inset-0 -z-10 opacity-40" />
       <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <p className="font-misc text-[11px] text-brand-300">Nossa proposta</p>
+        <p className="font-misc text-xs text-brand-300">Nossa proposta</p>
         <SplitHeadline
-          as="p"
+          as="h2"
           mask
           className="font-display mt-5 text-[2.15rem] text-fg sm:text-5xl lg:text-[4.35rem]"
         >

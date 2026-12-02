@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 As fontes são carregadas com [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (`display: swap`), sem pedido ao Google no navegador.
 
+## Leads (`NEXT_PUBLIC_LEAD_ENDPOINT`)
+
+O formulário de contato e o assessment enviam um `POST` JSON para `NEXT_PUBLIC_LEAD_ENDPOINT`. A variável é lida em tempo de build (prefixo `NEXT_PUBLIC_`) e precisa existir antes de `npm run build` ou `npm run dev`.
+
+O aviso de que a solicitação foi recebida só aparece depois de uma resposta **2xx** desse endpoint. Vale Formspree, Make, Zapier ou o webhook de um CRM:
+
+```bash
+NEXT_PUBLIC_LEAD_ENDPOINT=https://formspree.io/f/xxxx npm run build
+```
+
+Sem a variável, o formulário abre o cliente de e-mail (`mailto:`) com os campos preenchidos e avisa que o envio precisa ser concluído nesse aplicativo. Nada é marcado como recebido.
+
 ## Tipografia
 
 Quatro papéis, nas classes `font-display`, `font-misc`, `font-body` e `font-mono`:

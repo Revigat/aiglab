@@ -225,7 +225,7 @@ function ScoreRing({ value }: { value: number }) {
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           <p className="font-mono text-2xl font-semibold leading-none text-fg tabular-nums">{value}</p>
-          <p className="mt-0.5 font-mono text-[9px] uppercase tracking-wider text-fg-subtle">/ 100</p>
+          <p className="mt-0.5 font-mono text-xs uppercase tracking-wider text-fg-subtle">/ 100</p>
         </div>
       </div>
     </div>
@@ -254,10 +254,10 @@ function LiveMetric({
     brand: "text-brand-300",
   }[tone];
   return (
-    <div className="rounded-xl border border-line bg-white/[0.02] p-3.5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
+    <div className="min-w-0 rounded-xl border border-line bg-white/[0.02] px-3 py-3.5">
+      <p className="font-mono text-xs uppercase tracking-[0.06em] text-fg-subtle">{label}</p>
       <p className={cn("mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-none", color)}>{v}</p>
-      <p key={sub} className="mt-1.5 text-[11px] text-fg-muted animate-fade-in">
+      <p key={sub} className="mt-1.5 text-xs text-fg-muted animate-fade-in">
         {sub}
       </p>
     </div>
@@ -325,7 +325,7 @@ export function ControlCenter({
         className={className}
         parallax={parallax}
         badge={
-          <span className="hidden items-center gap-1.5 rounded border border-ok/30 bg-ok/10 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-ok @2xl:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded border border-ok/30 bg-ok/10 px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-ok @2xl:inline-flex">
             <span className="size-1.5 animate-pulse-soft rounded-full bg-ok" aria-hidden />
             live
           </span>
@@ -365,7 +365,7 @@ export function ControlCenter({
 
             {/* Feed de eventos (ao vivo) */}
             <div className="mt-auto hidden px-3 pt-4 @2xl:block">
-              <p className="mb-2 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-fg-subtle">
+              <p className="mb-2 flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
                 <Activity className="size-3" aria-hidden /> Live events
               </p>
               <div className="min-h-[92px]">
@@ -391,14 +391,14 @@ export function ControlCenter({
                         )}
                         aria-hidden
                       />
-                      <p className="text-[10.5px] leading-snug text-fg-muted">{snap.event.text}</p>
+                      <p className="text-xs leading-snug text-fg-muted">{snap.event.text}</p>
                     </div>
                   </div>
                 ) : (
                   <div key="idle" className="rounded-lg border border-line p-2.5 animate-fade-in">
                     <div className="flex items-start gap-2">
                       <Sparkles className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
-                      <p className="text-[10.5px] leading-snug text-fg-subtle">
+                      <p className="text-xs leading-snug text-fg-subtle">
                         Monitoramento ativo. Nenhum evento novo nos últimos 12 min.
                       </p>
                     </div>
@@ -428,7 +428,7 @@ export function ControlCenter({
 
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Organization</p>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">Organization</p>
                 <p className="text-sm font-medium text-fg">Acme Enterprise · Produção</p>
               </div>
               <div className="hidden items-center gap-2 @2xl:flex">
@@ -457,7 +457,7 @@ export function ControlCenter({
             <div data-intro="panel" className="mt-3 grid gap-3 @3xl:grid-cols-[minmax(0,1fr)_200px]">
               {/* Tabela de sistemas */}
               <div className="min-w-0 rounded-xl border border-line bg-white/[0.02]">
-                <div className={cn(tableCols, "border-b border-line px-3.5 py-2 font-misc text-[9px] text-fg-subtle")}>
+                <div className={cn(tableCols, "border-b border-line px-3.5 py-2 font-misc text-xs text-fg-subtle")}>
                   <span>System</span>
                   <span className="hidden @2xl:block">Owner</span>
                   <span className="hidden @2xl:block">Risk</span>
@@ -479,7 +479,7 @@ export function ControlCenter({
                         <span className="flex items-center gap-2 truncate">
                           <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", b.dotCls)} />
                           <span className="truncate font-medium text-fg">{s.name}</span>
-                          <span className="hidden text-[10px] text-fg-subtle @3xl:inline">{s.type}</span>
+                          <span className="hidden text-xs text-fg-subtle @3xl:inline">{s.type}</span>
                         </span>
                         <span className="hidden truncate text-fg-muted @2xl:block">{s.owner}</span>
                         <span className="hidden @2xl:contents">
@@ -505,7 +505,7 @@ export function ControlCenter({
                 <div className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-3.5">
                   <ScoreRing value={score} />
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">AI Risk Score</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">AI Risk Score</p>
                     <p key={snap.scoreSub} className="mt-1 text-xs leading-snug text-fg-muted animate-fade-in">
                       {snap.scoreSub}
                     </p>
@@ -513,14 +513,14 @@ export function ControlCenter({
                 </div>
                 <div className="rounded-xl border border-line bg-white/[0.02] p-3.5">
                   <div className="flex items-center justify-between">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Agents</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Agents</p>
                     <Bot className="size-3.5 text-fg-subtle" aria-hidden />
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="font-mono text-xl font-semibold text-fg tabular-nums">{agentsActive}</span>
-                    <span className="text-[11px] text-fg-muted">active</span>
+                    <span className="text-xs text-fg-muted">active</span>
                   </div>
-                  <div className={cn("mt-1 flex items-center gap-1.5 text-[11px]", agentsReview > 0 ? "text-warn" : "text-ok")}>
+                  <div className={cn("mt-1 flex items-center gap-1.5 text-xs", agentsReview > 0 ? "text-warn" : "text-ok")}>
                     {agentsReview > 0 ? (
                       <>
                         <ShieldAlert className="size-3" aria-hidden /> <span className="tabular-nums">{agentsReview}</span> need review
@@ -555,8 +555,8 @@ export function ControlCenter({
                 <div key={label} className="flex items-center gap-2.5 rounded-lg border border-line bg-white/[0.02] px-3 py-2">
                   <Icon className={cn("size-3.5 shrink-0 transition-colors duration-500", tone)} aria-hidden />
                   <div className="min-w-0">
-                    <p className="truncate font-mono text-[9px] uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
-                    <p className={cn("truncate text-[11.5px] font-medium tabular-nums transition-colors duration-500", tone)}>{value}</p>
+                    <p className="truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
+                    <p className={cn("truncate text-xs font-medium tabular-nums transition-colors duration-500", tone)}>{value}</p>
                   </div>
                 </div>
               ))}

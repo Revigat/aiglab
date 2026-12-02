@@ -48,7 +48,7 @@ export function FinalCTA({
                 {secondary.label}
               </Button>
             </div>
-            <p className="font-misc mt-6 text-[11px] text-fg-subtle">
+            <p className="font-misc mt-6 text-xs text-fg-subtle">
               Identificamos · Avaliamos · Controlamos · Monitoramos · Evidenciamos · Resolvemos
             </p>
           </Reveal>

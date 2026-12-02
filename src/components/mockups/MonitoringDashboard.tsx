@@ -86,7 +86,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
           <div className="rounded-xl border border-line bg-white/[0.02] p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
                   Qualidade de resposta · CUSTOMER BOT · 30d
                 </p>
                 <p className="mt-1 flex items-baseline gap-2">
@@ -99,7 +99,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
               <Badge status="warn">drift detected</Badge>
             </div>
             <Sparkline data={series} className="mt-3" />
-            <p className="mt-1 text-[11px] text-fg-subtle">
+            <p className="mt-1 text-xs text-fg-subtle">
               Linha tracejada: alteração de versão do modelo pelo fornecedor (dia 22).
             </p>
           </div>
@@ -107,12 +107,12 @@ export function MonitoringDashboard({ className }: { className?: string }) {
           <div className="grid grid-cols-3 gap-2">
             {streams.map((s) => (
               <div key={s.label} className="rounded-lg border border-line bg-white/[0.02] px-2.5 py-2">
-                <p className="truncate font-mono text-[9px] uppercase tracking-[0.12em] text-fg-subtle">
+                <p className="truncate font-mono text-xs uppercase tracking-[0.12em] text-fg-subtle">
                   {s.label}
                 </p>
                 <p className="mt-0.5 flex items-baseline gap-1">
                   <span className="font-mono text-sm font-semibold text-fg">{s.value}</span>
-                  <span className={cn("flex items-center text-[10px]", s.up ? "text-ok" : "text-fg-muted")}>
+                  <span className={cn("flex items-center text-xs", s.up ? "text-ok" : "text-fg-muted")}>
                     {s.up ? <ArrowUpRight className="size-3" aria-hidden /> : <ArrowDownRight className="size-3" aria-hidden />}
                     {s.delta}
                   </span>
@@ -124,10 +124,10 @@ export function MonitoringDashboard({ className }: { className?: string }) {
 
         <div className="rounded-xl border border-line bg-white/[0.02] p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Eventos recentes
             </p>
-            <span className="font-mono text-[10px] text-fg-subtle">3 de 41</span>
+            <span className="font-mono text-xs text-fg-subtle">3 de 41</span>
           </div>
           <ul className="grid gap-2.5">
             {events.map((e) => (
@@ -136,9 +136,9 @@ export function MonitoringDashboard({ className }: { className?: string }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <p className="text-[12.5px] font-medium text-fg">{e.title}</p>
-                    <span className="font-mono text-[10px] text-fg-subtle">{e.t}</span>
+                    <span className="font-mono text-xs text-fg-subtle">{e.t}</span>
                   </div>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-fg-muted">{e.desc}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-fg-muted">{e.desc}</p>
                   <div className="mt-1.5">
                     <Badge status={e.tag.status} dot={false}>
                       {e.tag.label}

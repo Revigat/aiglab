@@ -82,10 +82,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${teko.variable} ${michroma.variable} ${spline.variable} ${jetbrains.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js")`,
+          }}
+        />
+      </head>
       {/* suppressHydrationWarning: extensões e navegadores embutidos injetam atributos no <body> antes do React carregar */}
       <body className="font-body flex min-h-full flex-col bg-bg text-fg" suppressHydrationWarning>
         <Script id="intro-flag" strategy="beforeInteractive">{`
           (function () {
+            document.documentElement.classList.add("js");
             try {
               var base = ${JSON.stringify(basePath)};
               var path = location.pathname.replace(/\\/+$/, "") || "/";

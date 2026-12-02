@@ -40,7 +40,7 @@ export function AgentGovernance({ className }: { className?: string }) {
               </div>
               <div>
                 <p className="text-sm font-semibold text-fg">SDR Agent</p>
-                <p className="font-mono text-[10px] text-fg-subtle">autonomy: moderate · v2.4</p>
+                <p className="font-mono text-xs text-fg-subtle">autonomy: moderate · v2.4</p>
               </div>
             </div>
             <Badge status="ok">governed</Badge>
@@ -51,7 +51,7 @@ export function AgentGovernance({ className }: { className?: string }) {
               <li key={p.label} className="flex gap-2.5">
                 <p.icon className="mt-0.5 size-3.5 shrink-0 text-fg-subtle" aria-hidden />
                 <div className="min-w-0">
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-fg-subtle">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
                     {p.label}
                   </p>
                   <p className="truncate text-[12px] text-fg">{p.value}</p>
@@ -61,7 +61,7 @@ export function AgentGovernance({ className }: { className?: string }) {
           </ul>
 
           <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+            <div className="mb-1.5 flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               <span>Autonomy budget</span>
               <span className="text-fg-muted">28% usado</span>
             </div>
@@ -73,7 +73,7 @@ export function AgentGovernance({ className }: { className?: string }) {
 
         <div className="grid gap-3">
           <div className="rounded-xl border border-line bg-white/[0.02] p-4">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Permissões de ferramentas
             </p>
             <ul className="grid gap-1.5">
@@ -86,14 +86,14 @@ export function AgentGovernance({ className }: { className?: string }) {
                     <t.icon className="size-3.5 text-fg-subtle" aria-hidden />
                     {t.name}
                     {t.note && (
-                      <span className="hidden whitespace-nowrap rounded border border-warn/30 bg-warn/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-warn @4xl:inline">
+                      <span className="hidden whitespace-nowrap rounded border border-warn/30 bg-warn/10 px-1.5 py-px font-mono text-xs uppercase tracking-wider text-warn @4xl:inline">
                         {t.note}
                       </span>
                     )}
                   </span>
                   <span
                     className={cn(
-                      "font-mono text-[10px] uppercase tracking-wider",
+                      "font-mono text-xs uppercase tracking-wider",
                       t.allowed ? "text-ok" : "text-danger",
                     )}
                   >
@@ -109,18 +109,18 @@ export function AgentGovernance({ className }: { className?: string }) {
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="text-[12.5px] font-medium text-fg">Aprovação humana pendente</p>
-                <p className="mt-0.5 text-[11.5px] leading-snug text-fg-muted">
+                <p className="mt-0.5 text-xs leading-snug text-fg-muted">
                   O agente tentou enviar proposta de R$ 84.000 para cliente novo. Limite de autonomia:
                   R$ 50.000. Ação bloqueada e encaminhada ao owner.
                 </p>
                 <div className="mt-2.5 flex gap-2">
-                  <span className="rounded-md bg-ok/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ok">
+                  <span className="rounded-md bg-ok/15 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-ok">
                     aprovar
                   </span>
-                  <span className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                  <span className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-fg-muted">
                     revisar
                   </span>
-                  <span className="rounded-md bg-danger/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-danger">
+                  <span className="rounded-md bg-danger/15 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-danger">
                     negar
                   </span>
                 </div>

@@ -48,7 +48,7 @@ export function Infrastructure() {
                     key={s.label}
                     className="flex min-w-0 items-center gap-3.5 rounded-xl border border-line bg-white/[0.02] px-4 py-3"
                   >
-                    <span className="font-misc text-[10px] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-misc text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
                     <s.icon className="size-4 shrink-0 text-brand-300" aria-hidden />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-fg">{s.label}</p>
@@ -58,7 +58,7 @@ export function Infrastructure() {
                 ))}
               </ol>
               <div className="flex flex-col items-stretch justify-between gap-2 rounded-xl border border-brand-500/35 bg-brand-500/[0.08] p-3 sm:w-[168px]">
-                <p className="text-center font-misc text-[10px] uppercase tracking-[0.16em] text-brand-300">
+                <p className="text-center font-misc text-xs uppercase tracking-[0.16em] text-brand-300">
                   Governance layer
                 </p>
                 <ul className="grid gap-1.5">
@@ -71,7 +71,7 @@ export function Infrastructure() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-center text-[10.5px] leading-snug text-fg-muted">
+                <p className="text-center text-xs leading-snug text-fg-muted">
                   atravessa todas as camadas
                 </p>
               </div>

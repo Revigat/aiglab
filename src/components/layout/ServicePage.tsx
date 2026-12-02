@@ -62,7 +62,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.scope.map((s, i) => (
             <Reveal as="li" key={s.title} delay={(i % 3) * 70} className="feature-card card card-hover p-5">
-              <span className="feature-num font-misc text-[10px] text-brand-300">{String(i + 1).padStart(2, "0")}</span>
+              <span className="feature-num font-misc text-xs text-brand-300">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="feature-title mt-2 text-[16px] font-semibold tracking-tight text-fg">
                 {s.title}
                 <span className="feature-line" aria-hidden />
