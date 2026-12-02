@@ -204,10 +204,10 @@ export function Hero() {
           </div>
           <h1
             data-intro="title"
-            className="font-display text-glow mt-6 text-[2.55rem] text-fg sm:text-[3.4rem] lg:text-[4.5rem]"
+            className="font-display text-scanlines mt-6 text-[2.55rem] sm:text-[3.4rem] lg:text-[4.5rem]"
           >
             Sua empresa usa IA.{" "}
-            <span className="text-brand-300">Mas consegue provar que ela está sob controle?</span>
+            <span>Mas consegue provar que ela está sob controle?</span>
           </h1>
           <p data-intro="sub" className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted sm:text-xl">
             Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
