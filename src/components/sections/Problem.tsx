@@ -40,7 +40,7 @@ export function Problem() {
             description="Times contratando ferramentas, devs integrando APIs, áreas criando automações. O resultado é um parque de IA que ninguém enxerga por inteiro."
           />
           <Reveal delay={120} className="mt-8">
-            <p className="mb-3 font-misc text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-3 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Hoje, uma empresa típica opera
             </p>
             <ul className="flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ export function Problem() {
 
         <div className="lg:col-span-7">
           <Reveal delay={100} className="card p-6 sm:p-8">
-            <p className="mb-5 font-misc text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-5 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               E muitas empresas não sabem
             </p>
             <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export function Problem() {
                     <HelpCircle className="size-3 text-warn" aria-hidden />
                   </span>
                   <span>
-                    <span className="mr-1.5 font-misc text-[10px] text-fg-subtle">
+                    <span className="mr-1.5 font-misc text-xs text-fg-subtle">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {u}

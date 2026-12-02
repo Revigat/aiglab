@@ -43,7 +43,7 @@ export function Platform({ compact = false }: { compact?: boolean }) {
               <span className="misc-fit font-misc rounded-md border border-brand-500/30 bg-brand-500/10 text-brand-300">
                 {m.code}
               </span>
-              <span className="feature-num font-misc text-[10px] text-fg-subtle">
+              <span className="feature-num font-misc text-xs text-fg-subtle">
                 {String(i + 1).padStart(2, "0")} / {platformModules.length}
               </span>
             </div>

@@ -26,21 +26,21 @@ export function WindowFrame({
       aria-label={`${title}: interface demonstrativa`}
       {...(parallax ? { "data-parallax": "18" } : {})}
     >
-      <div className="flex items-center justify-between border-b border-line bg-white/[0.02] px-4 py-2.5">
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5" aria-hidden>
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-white/[0.02] px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex shrink-0 gap-1.5" aria-hidden>
             <span className="size-2.5 rounded-full bg-white/10" />
             <span className="size-2.5 rounded-full bg-white/10" />
             <span className="size-2.5 rounded-full bg-white/10" />
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+          <span className="min-w-0 truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
             {title}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {badge}
           {demo && (
-            <span className="rounded border border-line px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-fg-subtle">
+            <span className="rounded border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-fg-subtle">
               demo
             </span>
           )}
@@ -71,11 +71,11 @@ export function Metric({
   }[tone];
   return (
     <div className="rounded-xl border border-line bg-white/[0.02] p-3.5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
       <p className={cn("mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-none", color)}>
         {value}
       </p>
-      {sub && <p className="mt-1.5 text-[11px] text-fg-muted">{sub}</p>}
+      {sub && <p className="mt-1.5 text-xs text-fg-muted">{sub}</p>}
     </div>
   );
 }

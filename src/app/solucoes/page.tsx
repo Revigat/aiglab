@@ -47,7 +47,7 @@ export default function Page() {
           {solutionsNav.map((s, i) => (
             <Reveal as="li" key={s.href} delay={(i % 3) * 70}>
               <Link href={s.href} className="card card-hover group flex h-full flex-col p-6">
-                <span className="font-misc text-[10px] text-brand-300">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-misc text-xs text-brand-300">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="font-display mt-3 text-[2rem] text-fg">{s.label}</h2>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{s.desc}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-300">
@@ -70,7 +70,7 @@ export default function Page() {
           {journeys.map((j, i) => (
             <Reveal as="li" key={j.who} delay={i * 60}>
               <Link href={j.start} className="card card-hover flex h-full flex-col p-5">
-                <p className="font-misc text-[11px] uppercase tracking-[0.14em] text-brand-300">{j.who}</p>
+                <p className="font-misc text-xs uppercase tracking-[0.14em] text-brand-300">{j.who}</p>
                 <p className="mt-3 flex-1 text-[14px] leading-relaxed text-fg-muted">{j.need}</p>
                 <span className="mt-4 text-sm font-medium text-fg">Ponto de partida →</span>
               </Link>

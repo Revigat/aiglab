@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, type ComponentProps, type CSSProperties, type ElementType } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef, type ComponentProps, type CSSProperties, type ElementType } from "react";
+import { loadScrollTrigger, scheduleAfterPaint } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type Props = ComponentProps<"div"> & {
@@ -23,69 +23,80 @@ export function Reveal({
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const root = ref.current;
-      if (!root) return;
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    let cancelled = false;
+    let revert: (() => void) | undefined;
+    const cancel = scheduleAfterPaint(() => {
+      void loadScrollTrigger().then(({ gsap }) => {
+        if (cancelled || !ref.current) return;
+        const el = ref.current;
+        const kids = Array.from(el.children);
+        const targets: Element[] = kids.length > 0 ? kids : [el];
+        const mm = gsap.matchMedia();
 
-      const kids = Array.from(root.children);
-      const targets: Element[] = kids.length > 0 ? kids : [root];
-      const mm = gsap.matchMedia();
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+          gsap.set(targets, { autoAlpha: 1, y: 0, clearProps: "opacity,visibility,transform" });
+        });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(targets, { autoAlpha: 1, y: 0, clearProps: "opacity,visibility,transform" });
-      });
-
-      const play = (tilt: boolean) => {
-        const isCard = root.classList.contains("card") || root.classList.contains("feature-card");
-        if (isCard) {
-          if (kids.length) gsap.set(kids, { autoAlpha: 1 });
+        const play = (tilt: boolean) => {
+          const isCard = el.classList.contains("card") || el.classList.contains("feature-card");
+          if (isCard) {
+            if (kids.length) gsap.set(kids, { autoAlpha: 1 });
+            gsap.fromTo(
+              el,
+              {
+                autoAlpha: 0,
+                y: tilt ? 36 : 16,
+                rotationX: tilt ? 8 : 0,
+                transformPerspective: tilt ? 900 : undefined,
+                transformOrigin: "50% 0%",
+              },
+              {
+                autoAlpha: 1,
+                y: 0,
+                rotationX: 0,
+                duration: tilt ? 0.9 : 0.7,
+                ease: "power3.out",
+                delay: delay / 1000,
+                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+                onComplete: () => gsap.set(el, { clearProps: "transform" }),
+              },
+            );
+            return;
+          }
           gsap.fromTo(
-            root,
-            {
-              autoAlpha: 0,
-              y: tilt ? 36 : 16,
-              rotationX: tilt ? 8 : 0,
-              transformPerspective: tilt ? 900 : undefined,
-              transformOrigin: "50% 0%",
-            },
+            targets,
+            { autoAlpha: 0, y: tilt ? 18 : 12 },
             {
               autoAlpha: 1,
               y: 0,
-              rotationX: 0,
-              duration: tilt ? 0.9 : 0.7,
+              duration: 0.85,
               ease: "power3.out",
+              stagger: kids.length > 1 ? 0.08 : 0,
               delay: delay / 1000,
-              scrollTrigger: { trigger: root, start: "top 88%", once: true },
-              onComplete: () => gsap.set(root, { clearProps: "transform" }),
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
             },
           );
-          return;
-        }
-        gsap.fromTo(
-          targets,
-          { autoAlpha: 0, y: tilt ? 18 : 12 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.85,
-            ease: "power3.out",
-            stagger: kids.length > 1 ? 0.08 : 0,
-            delay: delay / 1000,
-            scrollTrigger: { trigger: root, start: "top 88%", once: true },
-          },
-        );
-      };
+        };
 
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        play(true);
+        mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+          play(true);
+        });
+        mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+          play(false);
+        });
+
+        revert = () => mm.revert();
       });
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        play(false);
-      });
-    },
-    { scope: ref, dependencies: [delay] },
-  );
+    });
+    return () => {
+      cancelled = true;
+      cancel();
+      revert?.();
+    };
+  }, [delay]);
 
   const Component = Tag as ElementType;
   return (

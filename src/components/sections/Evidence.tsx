@@ -26,7 +26,7 @@ export function Evidence() {
             description="A pergunta não é “vocês têm controles?”. É “conseguem demonstrar que funcionam?”. Cada etapa gera evidência rastreável, versionada e pronta para auditoria."
           />
           <Reveal delay={120} className="mt-8">
-            <p className="mb-3 font-misc text-[11px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="mb-3 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Para cada sistema de IA, demonstramos
             </p>
             <ul className="grid gap-2">

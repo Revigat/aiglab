@@ -1,12 +1,12 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { methodology } from "@/config/services";
 import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { loadDrawSVG, loadScrollTrigger, scheduleAfterPaint } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 const STEP_COUNT = methodology.length;
@@ -21,15 +21,21 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
   const railRef = useRef<SVGPathElement>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
+  const scrollApi = useRef<{ getById: (id: string) => { start: number; end: number } | undefined } | null>(null);
   const stId = `metodologia-${useId().replace(/:/g, "")}`;
 
-  useGSAP(
-    () => {
-      const wrapper = wrapperRef.current;
-      const pin = pinRef.current;
-      if (!wrapper || !pin) return;
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const pin = pinRef.current;
+    if (!wrapper || !pin) return;
+    let cancelled = false;
+    let revert: (() => void) | undefined;
 
-      const mm = gsap.matchMedia();
+    const cancel = scheduleAfterPaint(() => {
+      void Promise.all([loadScrollTrigger(), loadDrawSVG()]).then(([{ gsap, ScrollTrigger }]) => {
+        if (cancelled) return;
+        scrollApi.current = ScrollTrigger;
+        const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         ScrollTrigger.create({
           id: stId,
@@ -115,12 +121,19 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
           },
         );
       });
-    },
-    { scope: wrapperRef },
-  );
+        revert = () => mm.revert();
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      cancel();
+      revert?.();
+    };
+  }, [stId]);
 
   const scrollToStep = (index: number) => {
-    const st = ScrollTrigger.getById(stId);
+    const st = scrollApi.current?.getById(stId);
     if (!st) return;
     const progress = (index + 0.5) / STEP_COUNT;
     const y = st.start + (st.end - st.start) * progress;
@@ -150,7 +163,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                 className="feature-card card card-hover relative flex flex-col p-5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="feature-num font-misc text-[11px] text-brand-300">{m.step}</span>
+                  <span className="feature-num font-misc text-xs text-brand-300">{m.step}</span>
                   <span
                     aria-hidden
                     className="grid size-6 place-items-center rounded-full border border-brand-500/40 bg-bg"
@@ -168,7 +181,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                     <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{m.desc}</p>
                     <ul className="mt-4 grid gap-1 border-t border-line pt-3">
                       {m.outputs.map((o) => (
-                        <li key={o} className="font-misc text-[10.5px] text-fg-subtle">
+                        <li key={o} className="font-misc text-xs text-fg-subtle">
                           · {o}
                         </li>
                       ))}
@@ -196,7 +209,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
       >
         <div ref={pinRef} className="method-pin bg-bg">
           <Container className="flex h-full flex-col justify-center py-8">
-            <p className="font-misc text-[11px] text-brand-300">Metodologia</p>
+            <p className="font-misc text-xs text-brand-300">Metodologia</p>
             <h2 className="font-display mt-3 max-w-5xl text-[1.7rem] text-fg sm:text-[2.15rem] lg:text-[2.7rem]">
               Identificar → Avaliar → Controlar → Monitorar → Evidenciar → Melhorar
             </h2>
@@ -229,7 +242,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                   aria-selected={i === active}
                   onClick={() => scrollToStep(i)}
                   className={cn(
-                    "misc-tight font-misc border px-3 py-1.5 text-[10px] transition-colors sm:text-[11px]",
+                    "misc-tight font-misc border px-3 py-1.5 text-xs transition-colors sm:text-xs",
                     i === active
                       ? "border-brand-400/70 bg-brand-500/10 text-brand-300"
                       : "border-line text-fg-subtle hover:border-line-strong hover:text-fg",
@@ -261,7 +274,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                   {detailed && (
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {m.outputs.map((o) => (
-                        <li key={o} className="font-misc border border-line px-2.5 py-1 text-[10px] text-fg-subtle">
+                        <li key={o} className="font-misc border border-line px-2.5 py-1 text-xs text-fg-subtle">
                           {o}
                         </li>
                       ))}

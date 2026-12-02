@@ -32,24 +32,24 @@ export function AIPassport({ className }: { className?: string }) {
               <Fingerprint className="size-5 text-brand-300" aria-hidden />
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">
                 System ID · AIS-0042
               </p>
               <p className="text-lg font-semibold tracking-tight text-fg">AI SDR</p>
             </div>
           </div>
           <div className="flex flex-col items-end gap-1.5">
-            <Badge status="ok" className="px-2.5 py-1 text-[11px]">
+            <Badge status="ok" className="px-2.5 py-1 text-xs">
               CONTROLLED
             </Badge>
-            <span className="font-mono text-[10px] text-fg-subtle">v3.2 · Produção</span>
+            <span className="font-mono text-xs text-fg-subtle">v3.2 · Produção</span>
           </div>
         </div>
 
         <dl className="grid gap-x-6 gap-y-3.5 py-5 sm:grid-cols-2">
           {fields.map((f) => (
             <div key={f.label} className="min-w-0">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+              <dt className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
                 {f.label}
               </dt>
               <dd
@@ -69,10 +69,10 @@ export function AIPassport({ className }: { className?: string }) {
 
         <div className="rounded-xl border border-line bg-white/[0.02] p-4">
           <div className="mb-3 flex items-center justify-between">
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               <ShieldCheck className="size-3.5 text-ok" aria-hidden /> Active controls
             </p>
-            <span className="font-mono text-[10px] text-ok">6 / 6 verified</span>
+            <span className="font-mono text-xs text-ok">6 / 6 verified</span>
           </div>
           <ul className="grid gap-1.5 sm:grid-cols-2">
             {controls.map((c) => (

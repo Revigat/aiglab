@@ -51,14 +51,14 @@ export function UseCaseFlow({ className }: { className?: string }) {
       {/* Camada de governança (moldura) */}
       <div className="rounded-3xl border border-brand-500/25 bg-brand-500/[0.03] p-3 sm:p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-          <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-300">
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-brand-300">
             <ShieldCheck className="size-4" aria-hidden /> Governance layer
           </p>
           <ul className="flex flex-wrap gap-1.5">
             {governance.map((g) => (
               <li
                 key={g.label}
-                className="inline-flex items-center gap-1.5 rounded-md border border-brand-500/20 bg-bg/60 px-2 py-1 text-[11px] text-fg-muted"
+                className="inline-flex items-center gap-1.5 rounded-md border border-brand-500/20 bg-bg/60 px-2 py-1 text-xs text-fg-muted"
               >
                 <g.icon className="size-3 text-brand-300" aria-hidden />
                 {g.label}
@@ -88,14 +88,14 @@ export function UseCaseFlow({ className }: { className?: string }) {
                   )}
                   aria-hidden
                 />
-                <span className="max-w-full text-balance break-words text-[11px] leading-tight text-fg">{s.label}</span>
+                <span className="max-w-full text-balance break-words text-xs leading-tight text-fg">{s.label}</span>
                 {s.ai && (
-                  <span className="font-mono text-[8.5px] uppercase tracking-wider text-brand-300">
+                  <span className="font-mono text-xs uppercase tracking-wider text-brand-300">
                     AI
                   </span>
                 )}
                 {s.gate && (
-                  <span className="font-mono text-[8.5px] uppercase tracking-wider text-ok">
+                  <span className="font-mono text-xs uppercase tracking-wider text-ok">
                     gate
                   </span>
                 )}
@@ -120,8 +120,8 @@ export function UseCaseFlow({ className }: { className?: string }) {
             { k: "Escala para humano", v: "confidence < 0,75 · valor > R$ 50k · exceção de regra", tone: "text-danger" },
           ].map((r) => (
             <div key={r.k} className="rounded-lg border border-line bg-bg/60 px-3 py-2">
-              <p className={cn("font-mono text-[10px] uppercase tracking-[0.14em]", r.tone)}>{r.k}</p>
-              <p className="mt-0.5 text-[11.5px] text-fg-muted">{r.v}</p>
+              <p className={cn("font-mono text-xs uppercase tracking-[0.14em]", r.tone)}>{r.k}</p>
+              <p className="mt-0.5 text-xs text-fg-muted">{r.v}</p>
             </div>
           ))}
         </div>

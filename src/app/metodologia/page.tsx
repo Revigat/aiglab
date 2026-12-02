@@ -46,7 +46,7 @@ export default function Page() {
                 <p className="leading-relaxed text-fg-muted">{m.desc}</p>
               </div>
               <div className="lg:col-span-4">
-                <p className="mb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">Resultados</p>
+                <p className="mb-2 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">Resultados</p>
                 <ul className="grid gap-1.5">
                   {m.outputs.map((o) => (
                     <li key={o} className="flex items-center gap-2 text-[14px] text-fg">

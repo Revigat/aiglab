@@ -34,12 +34,12 @@ export function RiskMatrix({ className }: { className?: string }) {
       <div className="grid gap-4 p-4 sm:p-5 @2xl:grid-cols-[1.2fr_1fr]">
         <div className="rounded-xl border border-line bg-white/[0.02] p-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Probabilidade × Impacto</p>
-            <p className="font-mono text-[10px] text-fg-subtle">6 sistemas</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Probabilidade × Impacto</p>
+            <p className="font-mono text-xs text-fg-subtle">6 sistemas</p>
           </div>
-          <div className="mt-3 grid grid-cols-[18px_1fr] gap-2">
-            <div className="flex items-center justify-center">
-              <span className="-rotate-90 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.14em] text-fg-subtle">
+          <div className="mt-3 grid grid-cols-[1.25rem_1fr] gap-2">
+            <div className="relative">
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
                 Impacto
               </span>
             </div>
@@ -56,7 +56,7 @@ export function RiskMatrix({ className }: { className?: string }) {
                         <span
                           key={s.name}
                           title={s.name}
-                          className="absolute inset-x-0.5 whitespace-normal break-words rounded bg-bg/90 px-0.5 py-px text-center font-mono text-[6.5px] leading-[1.05] text-fg"
+                          className="absolute inset-x-0.5 whitespace-normal break-words rounded bg-bg/90 px-0.5 py-px text-center font-mono text-xs leading-[1.05] text-fg"
                           style={{ top: `${6 + k * 42}%` }}
                         >
                           {s.name}
@@ -68,18 +68,18 @@ export function RiskMatrix({ className }: { className?: string }) {
               )}
             </div>
           </div>
-          <p className="mt-2 text-right font-mono text-[9px] uppercase tracking-[0.14em] text-fg-subtle">
+          <p className="mt-2 text-right font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
             Probabilidade →
           </p>
         </div>
         <div className="grid gap-3">
           <div className="rounded-xl border border-line bg-white/[0.02] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Fatores de classificação</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Fatores de classificação</p>
             <ul className="mt-3 grid gap-2">
               {factors.map((f) => (
                 <li key={f.label} className="flex items-center justify-between gap-3 text-[12px]">
                   <span className="text-fg">{f.label}</span>
-                  <span className={cn("font-mono text-[10px] uppercase tracking-wider", f.weight === "alto" ? "text-danger" : "text-warn")}>
+                  <span className={cn("font-mono text-xs uppercase tracking-wider", f.weight === "alto" ? "text-danger" : "text-warn")}>
                     peso {f.weight}
                   </span>
                 </li>
@@ -87,14 +87,14 @@ export function RiskMatrix({ className }: { className?: string }) {
             </ul>
           </div>
           <div className="rounded-xl border border-line bg-white/[0.02] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">Distribuição</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Distribuição</p>
             <div className="mt-3 grid gap-2">
               {[
                 { l: "Alto", n: 2, w: 33, c: "bg-danger" },
                 { l: "Médio", n: 3, w: 50, c: "bg-warn" },
                 { l: "Baixo", n: 1, w: 17, c: "bg-ok" },
               ].map((r) => (
-                <div key={r.l} className="grid grid-cols-[48px_1fr_20px] items-center gap-2 text-[11px]">
+                <div key={r.l} className="grid grid-cols-[48px_1fr_20px] items-center gap-2 text-xs">
                   <span className="text-fg-muted">{r.l}</span>
                   <div className="bar">
                     <span className={r.c} style={{ width: `${r.w}%` }} />

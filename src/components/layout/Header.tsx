@@ -69,7 +69,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[72px] lg:px-10">
-        <Logo markOnlyOnMobile priority />
+        <Logo markOnlyOnMobile />
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) =>
@@ -174,7 +174,7 @@ export function Header() {
         )}
       >
         <nav aria-label="Menu mobile" className="px-5 py-4 sm:px-8">
-          <p className="px-2 pb-2 font-misc text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
+          <p className="px-2 pb-2 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
             Soluções
           </p>
           <ul className="grid gap-1">
