@@ -90,7 +90,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
                   Qualidade de resposta · CUSTOMER BOT · 30d
                 </p>
                 <p className="mt-1 flex items-baseline gap-2">
-                  <span className="font-mono text-2xl font-semibold text-fg">82%</span>
+                  <span data-count="82" data-suffix="%" className="font-mono text-2xl font-semibold tabular-nums text-fg">82%</span>
                   <span className="flex items-center gap-1 text-xs text-warn">
                     <ArrowDownRight className="size-3.5" aria-hidden /> -13 pts
                   </span>

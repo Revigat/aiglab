@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Container";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Badge } from "@/components/ui/Badge";
+import { PlatformStage } from "@/components/sections/PlatformStage";
 
 export function Platform({ compact = false }: { compact?: boolean }) {
   return (
@@ -39,7 +40,7 @@ export function Platform({ compact = false }: { compact?: boolean }) {
             className="feature-card card card-hover group relative overflow-hidden p-5"
           >
             <div className="flex items-center justify-between">
-              <span className="font-misc rounded-md border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-[10px] text-brand-300">
+              <span className="misc-fit font-misc rounded-md border border-brand-500/30 bg-brand-500/10 text-brand-300">
                 {m.code}
               </span>
               <span className="feature-num font-misc text-[10px] text-fg-subtle">
@@ -70,6 +71,7 @@ export function Platform({ compact = false }: { compact?: boolean }) {
           </div>
         </Reveal>
       </ul>
+      {!compact && <PlatformStage />}
     </Section>
   );
 }

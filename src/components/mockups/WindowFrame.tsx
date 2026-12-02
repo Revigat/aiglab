@@ -11,15 +11,21 @@ export function WindowFrame({
   className,
   badge,
   demo = true,
+  parallax = true,
 }: {
   title: string;
   children: ReactNode;
   className?: string;
   badge?: ReactNode;
   demo?: boolean;
+  parallax?: boolean;
 }) {
   return (
-    <div className={cn("window @container relative overflow-hidden", className)} aria-label={`${title}: interface demonstrativa`}>
+    <div
+      className={cn("window @container relative overflow-hidden", className)}
+      aria-label={`${title}: interface demonstrativa`}
+      {...(parallax ? { "data-parallax": "18" } : {})}
+    >
       <div className="flex items-center justify-between border-b border-line bg-white/[0.02] px-4 py-2.5">
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5" aria-hidden>

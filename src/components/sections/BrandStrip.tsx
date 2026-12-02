@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 const phrases = [
@@ -11,9 +15,44 @@ const phrases = [
 
 export function BrandStrip() {
   const items = [...phrases, ...phrases];
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const list = root.current?.querySelector("ul");
+      if (!list) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tween = gsap.to(list, {
+          xPercent: -50,
+          duration: 36,
+          ease: "none",
+          repeat: -1,
+        });
+        let scale = 0.8;
+        ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          onUpdate: (self) => {
+            const speed = Math.abs(self.getVelocity());
+            const target = gsap.utils.clamp(0.45, 3.2, 0.75 + speed / 2800);
+            scale += (target - scale) * 0.12;
+            tween.timeScale(scale);
+          },
+        });
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <div className="marquee-mask overflow-hidden border-y border-line bg-bg-elevated py-4" aria-hidden>
-      <ul className="flex w-max animate-marquee gap-10 whitespace-nowrap">
+    <div
+      ref={root}
+      data-marquee
+      className="marquee-mask overflow-hidden border-y border-line bg-bg-elevated py-4"
+      aria-hidden
+    >
+      <ul className="flex w-max gap-10 whitespace-nowrap">
         {items.map((p, i) => (
           <li key={i} className="flex items-center gap-10 text-sm text-fg-muted">
             <span>{p}</span>
@@ -33,6 +72,7 @@ export function BrandStatement() {
         <p className="font-misc text-[11px] text-brand-300">Nossa proposta</p>
         <SplitHeadline
           as="p"
+          mask
           className="font-display mt-5 text-[2.15rem] text-fg sm:text-5xl lg:text-[4.35rem]"
         >
           Demonstramos, com evidências técnicas, que seus sistemas de IA estão identificados,

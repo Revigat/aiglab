@@ -70,10 +70,10 @@ export function UseCaseFlow({ className }: { className?: string }) {
         {/* Fluxo */}
         <ol className="window grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 sm:p-4 lg:grid-cols-6 xl:grid-cols-11 xl:gap-1.5">
           {steps.map((s, i) => (
-            <li key={s.label} className="relative flex flex-col items-center">
+            <li key={s.label} className="relative flex min-w-0 flex-col items-center">
               <div
                 className={cn(
-                  "flex w-full flex-col items-center gap-2 rounded-xl border px-2 py-3 text-center",
+                  "flex w-full min-w-0 flex-col items-center gap-2 rounded-xl border px-1.5 py-3 text-center",
                   s.ai
                     ? "border-brand-500/35 bg-brand-500/10"
                     : s.gate
@@ -88,7 +88,7 @@ export function UseCaseFlow({ className }: { className?: string }) {
                   )}
                   aria-hidden
                 />
-                <span className="text-[11px] leading-tight text-fg">{s.label}</span>
+                <span className="max-w-full text-balance break-words text-[11px] leading-tight text-fg">{s.label}</span>
                 {s.ai && (
                   <span className="font-mono text-[8.5px] uppercase tracking-wider text-brand-300">
                     AI

@@ -31,6 +31,7 @@ export function FinalCTA({
         <div className="mx-auto max-w-4xl text-center">
           <SplitHeadline
             as="h2"
+            mask
             className="font-display text-[2.5rem] text-fg sm:text-6xl lg:text-[5.4rem]"
           >
             {title}
