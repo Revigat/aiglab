@@ -2,6 +2,8 @@ import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { EvidenceTimeline } from "@/components/mockups/EvidenceTimeline";
+import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
+import { editorialPhotos } from "@/config/editorial";
 
 const proofs = [
   "qual sistema existe e para que serve",
@@ -17,8 +19,8 @@ const proofs = [
 export function Evidence() {
   return (
     <Section id="evidencias" tone="elevated">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="min-w-0 lg:col-span-5">
           <SectionHeading
             eyebrow="Evidências"
             title="Transformamos governança em evidência."
@@ -37,10 +39,18 @@ export function Evidence() {
             </ul>
           </Reveal>
         </div>
-        <Reveal delay={100} className="lg:col-span-7">
-          <EvidenceTimeline />
-        </Reveal>
+        <div className="min-w-0 lg:col-span-7">
+          <EditorialVisualFrame
+            src={editorialPhotos.governanceBars.src}
+            alt={editorialPhotos.governanceBars.alt}
+            eyebrow="Controle operacional"
+            caption="A evidência deixa de ser um relatório e passa a ser o quadro que a liderança consegue ler."
+          />
+        </div>
       </div>
+      <Reveal delay={100} className="mt-12">
+        <EvidenceTimeline />
+      </Reveal>
     </Section>
   );
 }

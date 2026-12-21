@@ -6,7 +6,8 @@ import { ctas } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { EditorialVisual } from "@/components/ui/EditorialVisual";
+import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
+import { editorialPhotos } from "@/config/editorial";
 import { loadGsap, scheduleAfterPaint } from "@/lib/gsap";
 
 const INTRO_KEY = "aig-intro";
@@ -220,8 +221,15 @@ export function Hero() {
             </ol>
           </div>
 
-          <div data-intro="visual" className="lg:col-span-6">
-            <EditorialVisual photo="hero" variant="circle" priority />
+          <div data-intro="visual" className="min-w-0 lg:col-span-6">
+            <EditorialVisualFrame
+              src={editorialPhotos.aiHuman.src}
+              alt={editorialPhotos.aiHuman.alt}
+              eyebrow="Liderança e IA"
+              caption="A decisão continua humana. A operação da IA precisa de limite, rastro e prova."
+              priority
+              eager
+            />
           </div>
         </div>
       </Container>

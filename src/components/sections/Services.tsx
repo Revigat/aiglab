@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { EditorialShowcase } from "@/components/ui/EditorialShowcase";
+import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
+import { editorialPhotos } from "@/config/editorial";
 import { MonitoringDashboard } from "@/components/mockups/MonitoringDashboard";
 import { AgentGovernance } from "@/components/mockups/AgentGovernance";
 import { AIPassport } from "@/components/mockups/AIPassport";
@@ -26,6 +29,26 @@ export function Services() {
         description="O que descobrimos vira controle, o que auditamos vira evidência, o que monitoramos vira resposta."
         align="center"
       />
+
+      <div className="mt-12 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-7">
+          <EditorialVisualFrame
+            src={editorialPhotos.monitoringTrend.src}
+            alt={editorialPhotos.monitoringTrend.alt}
+            eyebrow="Monitoramento contínuo"
+            caption="Quando o modelo muda, a curva da operação precisa aparecer antes do incidente."
+          />
+        </div>
+        <Reveal className="min-w-0 lg:col-span-5">
+          <p className="font-misc text-xs text-brand-500">Pilares em uma operação</p>
+          <p className="mt-3 text-pretty text-lg leading-relaxed text-fg">
+            Consultoria, auditoria, monitoramento e governança de agentes compartilham o mesmo quadro:
+            o que muda na IA precisa ficar visível para quem responde por ela.
+          </p>
+        </Reveal>
+      </div>
+
+      <EditorialShowcase className="mt-12" />
 
       <div className="mt-16 grid gap-20 lg:gap-28">
         {serviceCategories.map((s, i) => {
