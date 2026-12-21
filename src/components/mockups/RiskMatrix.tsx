@@ -25,14 +25,14 @@ function cellTone(p: number, i: number) {
   if (s >= 16) return "bg-danger/25";
   if (s >= 9) return "bg-warn/20";
   if (s >= 4) return "bg-brand-500/10";
-  return "bg-white/[0.03]";
+  return "bg-surface";
 }
 
 export function RiskMatrix({ className }: { className?: string }) {
   return (
     <WindowFrame title="Risk Engine · Heatmap" className={className}>
       <div className="grid gap-4 p-4 sm:p-5 @2xl:grid-cols-[1.2fr_1fr]">
-        <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="flex items-center justify-between">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Probabilidade × Impacto</p>
             <p className="font-mono text-xs text-fg-subtle">6 sistemas</p>
@@ -73,7 +73,7 @@ export function RiskMatrix({ className }: { className?: string }) {
           </p>
         </div>
         <div className="grid gap-3">
-          <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+          <div className="rounded-xl border border-line bg-surface p-4">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Fatores de classificação</p>
             <ul className="mt-3 grid gap-2">
               {factors.map((f) => (
@@ -86,7 +86,7 @@ export function RiskMatrix({ className }: { className?: string }) {
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+          <div className="rounded-xl border border-line bg-surface p-4">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Distribuição</p>
             <div className="mt-3 grid gap-2">
               {[

@@ -254,7 +254,7 @@ function LiveMetric({
     brand: "text-brand-300",
   }[tone];
   return (
-    <div className="min-w-0 rounded-xl border border-line bg-white/[0.02] px-3 py-3.5">
+    <div className="min-w-0 rounded-xl border border-line bg-surface px-3 py-3.5">
       <p className="font-mono text-xs uppercase tracking-[0.06em] text-fg-subtle">{label}</p>
       <p className={cn("mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-none", color)}>{v}</p>
       <p key={sub} className="mt-1.5 text-xs text-fg-muted animate-fade-in">
@@ -333,7 +333,7 @@ export function ControlCenter({
       >
         <div className="grid min-h-[420px] grid-cols-[52px_1fr] @2xl:grid-cols-[168px_1fr]">
           {/* Sidebar */}
-          <aside className="flex flex-col border-r border-line bg-white/[0.015] py-3">
+          <aside className="flex flex-col border-r border-line bg-surface py-3">
             <ul className="grid gap-0.5 px-2">
               {sidebar.map(({ icon: Icon, label, active }) => {
                 const hasDot =
@@ -412,7 +412,7 @@ export function ControlCenter({
                     key={i}
                     className={cn(
                       "h-0.5 flex-1 rounded-full transition-colors duration-500",
-                      i === step ? "bg-brand-400" : i < step ? "bg-brand-400/40" : "bg-white/10",
+                      i === step ? "bg-brand-400" : i < step ? "bg-brand-400/40" : "bg-line-strong",
                     )}
                   />
                 ))}
@@ -422,10 +422,6 @@ export function ControlCenter({
 
           {/* Main */}
           <div className="relative p-4 sm:p-5">
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden opacity-40">
-              <div className="h-24 w-full animate-scan bg-gradient-to-b from-transparent via-brand-400/10 to-transparent" />
-            </div>
-
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">Organization</p>
@@ -456,7 +452,7 @@ export function ControlCenter({
 
             <div data-intro="panel" className="mt-3 grid gap-3 @3xl:grid-cols-[minmax(0,1fr)_200px]">
               {/* Tabela de sistemas */}
-              <div className="min-w-0 rounded-xl border border-line bg-white/[0.02]">
+              <div className="min-w-0 rounded-xl border border-line bg-surface">
                 <div className={cn(tableCols, "border-b border-line px-3.5 py-2 font-misc text-xs text-fg-subtle")}>
                   <span>System</span>
                   <span className="hidden @2xl:block">Owner</span>
@@ -502,7 +498,7 @@ export function ControlCenter({
 
               {/* Score + agentes */}
               <div data-intro="panel" className="grid gap-3">
-                <div className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-3.5">
+                <div className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3.5">
                   <ScoreRing value={score} />
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">AI Risk Score</p>
@@ -511,7 +507,7 @@ export function ControlCenter({
                     </p>
                   </div>
                 </div>
-                <div className="rounded-xl border border-line bg-white/[0.02] p-3.5">
+                <div className="rounded-xl border border-line bg-surface p-3.5">
                   <div className="flex items-center justify-between">
                     <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Agents</p>
                     <Bot className="size-3.5 text-fg-subtle" aria-hidden />
@@ -552,7 +548,7 @@ export function ControlCenter({
                   tone: snap.lastIncident === "agora" ? "text-danger" : "text-fg",
                 },
               ].map(({ icon: Icon, label, value, tone }) => (
-                <div key={label} className="flex items-center gap-2.5 rounded-lg border border-line bg-white/[0.02] px-3 py-2">
+                <div key={label} className="flex items-center gap-2.5 rounded-lg border border-line bg-surface px-3 py-2">
                   <Icon className={cn("size-3.5 shrink-0 transition-colors duration-500", tone)} aria-hidden />
                   <div className="min-w-0">
                     <p className="truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{label}</p>

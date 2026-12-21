@@ -47,15 +47,15 @@ export function Problem() {
               {tools.map((t) => (
                 <li
                   key={t}
-                  className="rounded-md border border-line bg-white/[0.03] px-2.5 py-1 text-[13px] text-fg-muted"
+                  className="rounded-md border border-line bg-surface px-2.5 py-1 text-[13px] text-fg-muted"
                 >
                   {t}
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={200} className="mt-10 rounded-2xl border border-brand-500/25 bg-brand-500/[0.06] p-6">
-            <p className="text-balance text-xl font-semibold leading-snug tracking-tight text-fg sm:text-2xl">
+          <Reveal delay={200} className="insight-bar mt-10">
+            <p className="text-balance font-display text-xl leading-snug text-fg sm:text-2xl">
               O problema não é usar IA. O problema é não saber exatamente o que sua IA está fazendo.
             </p>
           </Reveal>
@@ -69,7 +69,7 @@ export function Problem() {
             <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {unknowns.map((u, i) => (
                 <li key={u} className="flex items-start gap-3 text-[15px] leading-snug text-fg-muted">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-line bg-white/[0.03]">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-line bg-surface">
                     <HelpCircle className="size-3 text-warn" aria-hidden />
                   </span>
                   <span>

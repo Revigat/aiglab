@@ -61,7 +61,8 @@ export default function Page() {
         crumbs={[{ name: "Conteúdos", path: "/conteudos" }]}
         primary={{ label: "Receber novos conteúdos", href: "/contato?tema=conteudos" }}
         secondary={{ label: "Diagnosticar minha IA", href: "/assessment" }}
-        align="center"
+        visualPhoto="analyst"
+        visualVariant="wave"
       />
 
       <Section className="mt-10">
@@ -71,7 +72,7 @@ export default function Page() {
               <Badge status="info">{featured.type}</Badge>
               <Badge status="neutral" dot={false}>destaque</Badge>
             </div>
-            <h2 className="font-display mt-4 text-balance text-[2.1rem] text-fg sm:text-[2.8rem]">
+            <h2 className="font-display mt-4 text-balance text-[1.85rem] text-fg sm:text-[2.25rem]">
               {featured.title}
             </h2>
             <p className="mt-4 leading-relaxed text-fg-muted">{featured.desc}</p>
@@ -82,7 +83,7 @@ export default function Page() {
               <span className="text-sm text-fg-subtle">Leitura de {featured.read}</span>
             </div>
           </div>
-          <div className="rounded-xl border border-line bg-white/[0.02] p-5 lg:col-span-5">
+          <div className="rounded-xl border border-line bg-surface p-5 lg:col-span-5">
             <p className="font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">Neste guia</p>
             <ol className="mt-3 grid gap-2">
               {["Descoberta técnica: onde a IA se esconde", "Entrevistas com áreas em 5 perguntas", "Critérios de classificação inicial", "AI Passport: o mínimo viável", "Do inventário ao Risk Engine"].map((t, i) => (

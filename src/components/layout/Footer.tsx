@@ -32,14 +32,14 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-bg-elevated">
+    <footer className="border-t border-line bg-bg">
       <Container className="py-14 lg:py-16">
-        <div className="mb-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface/60 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="cta-band mb-12 flex flex-col gap-6 rounded-xl p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-misc text-xs uppercase tracking-[0.14em] text-brand-300">
+            <p className="font-misc text-xs text-brand-500">
               Comece pelo diagnóstico
             </p>
-            <p className="font-display mt-3 text-[1.85rem] text-fg sm:text-[2.3rem]">
+            <p className="font-display mt-3 text-[1.7rem] text-fg sm:text-[2.15rem]">
               Descubra em minutos onde a sua IA está sem controle.
             </p>
           </div>

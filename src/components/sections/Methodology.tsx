@@ -268,7 +268,7 @@ export function Methodology({ detailed = false, showLink = true }: { detailed?: 
                     {m.step}
                     <span className="text-fg-subtle"> / {String(STEP_COUNT).padStart(2, "0")}</span>
                   </p>
-                  <h3 className="font-display mt-2 text-[clamp(2.5rem,6vw,4.5rem)] text-fg">{m.name}</h3>
+                  <h3 className="font-display mt-2 text-[clamp(2rem,4.4vw,3.15rem)] text-fg">{m.name}</h3>
                   <p className="mt-3 max-w-2xl text-lg text-fg">{m.short}</p>
                   <p className="mt-2 max-w-2xl leading-relaxed text-fg-muted">{m.desc}</p>
                   {detailed && (

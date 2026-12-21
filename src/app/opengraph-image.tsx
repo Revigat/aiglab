@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 
-// Necessário para o export estático (GitHub Pages)
 export const dynamic = "force-static";
 
 export const alt = `${site.name}: Governança de IA com evidências técnicas`;
@@ -23,9 +22,9 @@ export default async function OG() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 64,
-          background: "linear-gradient(180deg, #070c16 0%, #05080f 100%)",
-          color: "#e6ecf5",
-          fontFamily: "sans-serif",
+          background: "#ffffff",
+          color: "#111817",
+          fontFamily: "Georgia, serif",
           position: "relative",
         }}
       >
@@ -34,38 +33,39 @@ export default async function OG() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
+              "linear-gradient(to right, rgba(17,24,23,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,24,23,0.05) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
           }}
         />
         <div
           style={{
             position: "absolute",
-            top: -200,
-            left: 300,
-            width: 600,
-            height: 500,
-            background: "radial-gradient(circle, rgba(56,189,248,0.25), transparent 70%)",
+            right: 80,
+            top: 70,
+            width: 280,
+            height: 280,
+            borderRadius: 999,
+            background: "#008751",
+            opacity: 0.9,
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={markSrc} width={64} height={64} alt="" style={{ width: 64, height: 64 }} />
+          <img src={markSrc} width={64} height={64} alt="" style={{ width: 64, height: 64, objectFit: "contain" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 32 }}>
+            <span style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 32, fontFamily: "sans-serif" }}>
               <span style={{ fontWeight: 800, letterSpacing: -0.5 }}>{site.wordmark.strong}</span>
               <span style={{ fontWeight: 300 }}>{site.wordmark.light}</span>
             </span>
-            <span style={{ fontSize: 13, letterSpacing: 3, color: "#6b7891", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 13, letterSpacing: 3, color: "#525b58", textTransform: "uppercase", fontFamily: "sans-serif" }}>
               {site.tagline}
             </span>
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 980 }}>
+          <div style={{ fontSize: 58, fontWeight: 500, lineHeight: 1.12, letterSpacing: -1.4 }}>
             Sua empresa usa IA. Mas consegue provar que ela está sob controle?
           </div>
-          <div style={{ fontSize: 26, color: "#9aa8bd", maxWidth: 900, lineHeight: 1.35 }}>
+          <div style={{ fontSize: 26, color: "#525b58", maxWidth: 900, lineHeight: 1.35, fontFamily: "sans-serif" }}>
             Identificamos, avaliamos, controlamos e monitoramos sistemas de IA, e transformamos governança em
             evidências técnicas.
           </div>
@@ -76,20 +76,21 @@ export default async function OG() {
             gap: 14,
             fontSize: 15,
             letterSpacing: 3,
-            color: "#7dd3fc",
+            color: "#008751",
             textTransform: "uppercase",
+            fontFamily: "sans-serif",
           }}
         >
           <span>Identificar</span>
-          <span style={{ color: "#6b7891" }}>→</span>
+          <span style={{ color: "#525b58" }}>→</span>
           <span>Avaliar</span>
-          <span style={{ color: "#6b7891" }}>→</span>
+          <span style={{ color: "#525b58" }}>→</span>
           <span>Controlar</span>
-          <span style={{ color: "#6b7891" }}>→</span>
+          <span style={{ color: "#525b58" }}>→</span>
           <span>Monitorar</span>
-          <span style={{ color: "#6b7891" }}>→</span>
+          <span style={{ color: "#525b58" }}>→</span>
           <span>Evidenciar</span>
-          <span style={{ color: "#6b7891" }}>→</span>
+          <span style={{ color: "#525b58" }}>→</span>
           <span>Melhorar</span>
         </div>
       </div>

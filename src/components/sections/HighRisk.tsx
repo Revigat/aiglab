@@ -49,7 +49,7 @@ export function HighRisk() {
         {criteria.map((c, i) => (
           <Reveal as="li" key={c.title} delay={(i % 5) * 60} className="feature-card card card-hover group flex flex-col p-5">
             <div className="flex items-center justify-between">
-              <span className="grid size-9 place-items-center rounded-lg border border-line bg-white/[0.03] text-fg-muted transition-colors group-hover:border-warn/40 group-hover:text-warn">
+              <span className="grid size-9 place-items-center rounded-lg border border-line bg-surface text-fg-muted transition-colors group-hover:border-warn/40 group-hover:text-warn">
                 <c.icon className="size-4" aria-hidden />
               </span>
               <span className="feature-num font-misc text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
@@ -77,7 +77,7 @@ export function HighRisk() {
 
         <div className="card flex flex-col justify-between gap-5 p-6 lg:col-span-7 sm:flex-row sm:items-center">
           <div className="flex items-start gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-surface">
               <Building2 className="size-[18px] text-brand-300" aria-hidden />
             </span>
             <div>

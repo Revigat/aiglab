@@ -67,7 +67,7 @@ export function AIPassport({ className }: { className?: string }) {
           ))}
         </dl>
 
-        <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               <ShieldCheck className="size-3.5 text-ok" aria-hidden /> Active controls

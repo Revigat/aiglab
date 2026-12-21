@@ -123,7 +123,7 @@ export function LeadForm({
 
   if (status === "mailto") {
     return (
-      <div role="status" aria-live="polite" className="rounded-2xl border border-line bg-white/[0.03] p-6 sm:p-8">
+      <div role="status" aria-live="polite" className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
         <Mail className="size-8 text-brand-300" aria-hidden />
         <p className="font-display mt-4 text-[2.2rem] text-fg">Seu aplicativo de e-mail foi aberto.</p>
         <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">

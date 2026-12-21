@@ -6,10 +6,9 @@ import { ctas } from "@/config/site";
 export default function NotFound() {
   return (
     <section className="relative overflow-hidden py-28 sm:py-36">
-      <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
       <Container className="text-center">
-        <Eyebrow>Erro 404</Eyebrow>
-        <h1 className="font-display mt-6 text-balance text-[2.7rem] text-fg sm:text-6xl">
+        <Eyebrow className="justify-center">Erro 404</Eyebrow>
+        <h1 className="font-display mt-6 text-balance text-[2.15rem] text-fg sm:text-[2.85rem]">
           Página não identificada no inventário.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-fg-muted">

@@ -25,7 +25,7 @@ export function Section({
   return (
     <section
       className={cn(
-        "relative py-20 sm:py-24 lg:py-28",
+        "relative py-16 sm:py-20 lg:py-24",
         tone === "elevated" && "bg-bg-elevated border-y border-line",
         className,
       )}

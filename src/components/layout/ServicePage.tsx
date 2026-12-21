@@ -77,7 +77,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="Como funciona" title="Do problema à evidência, em etapas claras." />
-            <Reveal delay={120} className="mt-8 rounded-2xl border border-brand-500/25 bg-brand-500/[0.06] p-6">
+            <Reveal delay={120} className="insight-bar mt-8">
               <p className="text-balance text-lg font-semibold leading-snug tracking-tight text-fg">
                 {c.statement}
               </p>
@@ -85,7 +85,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
           </div>
           <ol className="grid gap-3 lg:col-span-7">
             {c.steps.map((s, i) => (
-              <Reveal as="li" key={s.name} delay={i * 60} className="flex gap-4 rounded-xl border border-line bg-white/[0.02] p-5">
+              <Reveal as="li" key={s.name} delay={i * 60} className="flex gap-4 rounded-xl border border-line bg-surface p-5">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-brand-500/30 bg-brand-500/10 font-misc text-sm text-brand-300">
                   {i + 1}
                 </span>
@@ -145,7 +145,7 @@ export function ServicePage({ c }: { c: ServiceContent }) {
 
       <Section tone="elevated">
         <SectionHeading eyebrow="Perguntas frequentes" title="O que costumam nos perguntar" align="center" />
-        <div className="mx-auto mt-10 max-w-3xl divide-y divide-line rounded-2xl border border-line bg-white/[0.02]">
+        <div className="mx-auto mt-10 max-w-3xl divide-y divide-line rounded-2xl border border-line bg-bg">
           {c.faq.map((f) => (
             <details key={f.q} className="group px-6 py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15.5px] font-medium text-fg [&::-webkit-details-marker]:hidden">

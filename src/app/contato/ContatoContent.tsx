@@ -57,7 +57,7 @@ export function ContatoHeading() {
   return (
     <>
       <Reveal delay={80}>
-        <h1 className="font-display text-glow mt-5 text-balance text-[2.7rem] text-fg sm:text-6xl lg:text-[4.6rem]">
+        <h1 className="font-display mt-4 text-balance text-[2.15rem] text-fg sm:text-[2.75rem] lg:text-[3.15rem]">
           {t.title}
         </h1>
       </Reveal>

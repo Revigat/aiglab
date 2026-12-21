@@ -92,7 +92,7 @@ export function Problems() {
         {problems.map((p, i) => (
           <Reveal as="li" key={p.title} delay={(i % 3) * 80} className="feature-card card card-hover group flex flex-col p-6">
             <div className="flex items-center justify-between">
-              <span className="grid size-10 place-items-center rounded-lg border border-line bg-white/[0.03] text-fg-muted transition-colors group-hover:border-brand-500/40 group-hover:text-brand-300">
+              <span className="grid size-10 place-items-center rounded-lg border border-line bg-surface text-fg-muted transition-colors group-hover:border-brand-500/40 group-hover:text-brand-300">
                 <p.icon className="size-[18px]" aria-hidden />
               </span>
               <span className="feature-num font-misc text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>

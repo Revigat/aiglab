@@ -64,8 +64,8 @@ export function Header() {
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-colors duration-300",
         scrolled || open
-          ? "border-line bg-bg/85 backdrop-blur-xl"
-          : "border-transparent bg-transparent",
+          ? "border-line bg-bg/95 backdrop-blur-md"
+          : "border-line bg-bg",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[72px] lg:px-10">
@@ -94,7 +94,7 @@ export function Header() {
                 {solutionsOpen && (
                   <div
                     role="menu"
-                    className="absolute left-0 top-full mt-2 w-[560px] rounded-2xl border border-line-strong bg-bg-elevated/95 p-2 shadow-2xl backdrop-blur-xl"
+                    className="absolute left-0 top-full mt-2 w-[560px] rounded-xl border border-line bg-bg p-2 shadow-[0_18px_40px_-24px_rgba(17,24,23,0.35)]"
                   >
                     <div className="grid grid-cols-2 gap-1">
                       {solutionsNav.map((s) => (
@@ -102,7 +102,7 @@ export function Header() {
                           key={s.href}
                           role="menuitem"
                           href={s.href}
-                          className="rounded-xl px-3.5 py-3 transition-colors hover:bg-white/[0.05]"
+                          className="rounded-lg px-3.5 py-3 transition-colors hover:bg-surface"
                         >
                           <span className="block text-sm font-medium text-fg">{s.label}</span>
                           <span className="mt-0.5 block text-xs leading-relaxed text-fg-muted">
@@ -115,7 +115,7 @@ export function Header() {
                       <Link
                         href="/solucoes"
                         role="menuitem"
-                        className="text-xs font-medium text-brand-300 hover:text-brand-200"
+                        className="text-xs font-medium text-brand-500 hover:text-brand-600"
                       >
                         Ver todas as soluções →
                       </Link>
@@ -157,7 +157,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-10 items-center justify-center rounded-md text-fg hover:bg-white/[0.06]"
+            className="inline-flex size-10 items-center justify-center rounded-md text-fg hover:bg-surface-2"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -182,7 +182,7 @@ export function Header() {
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="block rounded-lg px-3 py-2.5 text-[15px] text-fg hover:bg-white/[0.05]"
+                  className="block rounded-lg px-3 py-2.5 text-[15px] text-fg hover:bg-surface-2"
                 >
                   {s.label}
                 </Link>
@@ -197,7 +197,7 @@ export function Header() {
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className="block rounded-lg px-3 py-2.5 text-[15px] text-fg hover:bg-white/[0.05]"
+                    className="block rounded-lg px-3 py-2.5 text-[15px] text-fg hover:bg-surface"
                   >
                     {n.label}
                   </Link>

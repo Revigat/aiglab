@@ -31,7 +31,7 @@ function Flow({
     <div
       className={cn(
         "rounded-2xl border p-6 sm:p-8",
-        tone === "brand" ? "border-brand-500/35 bg-brand-500/[0.06]" : "border-line bg-white/[0.02]",
+        tone === "brand" ? "border-brand-500/35 bg-brand-500/[0.06]" : "border-line bg-surface",
       )}
     >
       <div className="flex items-center justify-between">

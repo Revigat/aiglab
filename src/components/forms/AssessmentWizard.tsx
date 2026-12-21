@@ -106,7 +106,7 @@ export function AssessmentWizard() {
                   "flex items-center justify-between gap-4 rounded-xl border px-4 py-3.5 text-left text-[15px] transition-all",
                   active
                     ? "border-brand-400/70 bg-brand-500/15 text-fg"
-                    : "border-line bg-white/[0.02] text-fg-muted hover:border-line-strong hover:bg-white/[0.04] hover:text-fg",
+                    : "border-line bg-surface text-fg-muted hover:border-line-strong hover:bg-surface-2 hover:text-fg",
                 )}
               >
                 <span>{o.label}</span>
@@ -117,7 +117,7 @@ export function AssessmentWizard() {
                     active ? "border-brand-400 bg-brand-500" : "border-line-strong",
                   )}
                 >
-                  {active && <Check className="size-3 text-[#04121c]" />}
+                  {active && <Check className="size-3 text-white" />}
                 </span>
               </button>
             );
@@ -175,7 +175,7 @@ export function AssessmentWizard() {
               key={l.level}
               className={cn(
                 "rounded-md border px-1.5 py-2 text-center",
-                l.level <= r.level ? "border-brand-500/40 bg-brand-500/15" : "border-line bg-white/[0.02]",
+                l.level <= r.level ? "border-brand-500/40 bg-brand-500/15" : "border-line bg-surface",
               )}
               aria-current={l.level === r.level ? "step" : undefined}
             >

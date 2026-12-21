@@ -19,7 +19,6 @@ export default function Page() {
   return (
     <>
       <section className="relative overflow-hidden pt-10 sm:pt-14">
-        <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
         <div aria-hidden className="glow-brand absolute inset-x-0 top-0 -z-10 h-[420px]" />
         <Container>
           <Breadcrumbs items={[{ name: "Contato", path: "/contato" }]} />
@@ -67,7 +66,7 @@ export default function Page() {
             </div>
 
             <Reveal delay={200} className="lg:col-span-7">
-              <div className="contact-drawer border border-white/10 bg-[#060a12] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-8">
+              <div className="contact-drawer rounded-xl border border-line bg-bg-elevated p-6 sm:p-8">
                 <Suspense fallback={<div className="h-96" aria-hidden />}>
                   <ContatoForm />
                 </Suspense>

@@ -26,13 +26,13 @@ export function ComplianceMap({ className }: { className?: string }) {
             { l: "Atendidos com evidência", v: "61", c: "text-ok" },
             { l: "Gaps abertos", v: "9", c: "text-danger" },
           ].map((m) => (
-            <div key={m.l} className="rounded-lg border border-line bg-white/[0.02] px-3 py-2.5">
+            <div key={m.l} className="rounded-lg border border-line bg-surface px-3 py-2.5">
               <p className="truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{m.l}</p>
               <p data-count={m.v} className={cn("mt-1 font-mono text-xl font-semibold tabular-nums", m.c)}>{m.v}</p>
             </div>
           ))}
         </div>
-        <div className="rounded-xl border border-line bg-white/[0.02]">
+        <div className="rounded-xl border border-line bg-surface">
           <div className="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[110px_minmax(0,1fr)_minmax(0,150px)_56px_max-content]">
             <span className="hidden @2xl:block">Referência</span>
             <span>Requisito</span>

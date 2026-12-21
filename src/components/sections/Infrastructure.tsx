@@ -46,7 +46,7 @@ export function Infrastructure() {
                 {stack.map((s, i) => (
                   <li
                     key={s.label}
-                    className="flex min-w-0 items-center gap-3.5 rounded-xl border border-line bg-white/[0.02] px-4 py-3"
+                    className="flex min-w-0 items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3"
                   >
                     <span className="font-misc text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
                     <s.icon className="size-4 shrink-0 text-brand-300" aria-hidden />

@@ -83,7 +83,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
     <WindowFrame title="Continuous Monitoring" className={className}>
       <div className="grid gap-4 p-4 sm:p-5 @3xl:grid-cols-[1.35fr_1fr]">
         <div className="grid gap-3">
-          <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+          <div className="rounded-xl border border-line bg-surface p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
@@ -106,7 +106,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
 
           <div className="grid grid-cols-3 gap-2">
             {streams.map((s) => (
-              <div key={s.label} className="rounded-lg border border-line bg-white/[0.02] px-2.5 py-2">
+              <div key={s.label} className="rounded-lg border border-line bg-surface px-2.5 py-2">
                 <p className="truncate font-mono text-xs uppercase tracking-[0.12em] text-fg-subtle">
                   {s.label}
                 </p>
@@ -122,7 +122,7 @@ export function MonitoringDashboard({ className }: { className?: string }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Eventos recentes
