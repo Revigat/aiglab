@@ -78,7 +78,7 @@ export function UseCaseFlow({ className }: { className?: string }) {
                     ? "border-brand-500/35 bg-brand-500/10"
                     : s.gate
                       ? "border-ok/35 bg-ok/[0.08]"
-                      : "border-line bg-white/[0.02]",
+                      : "border-line bg-surface",
                 )}
               >
                 <s.icon

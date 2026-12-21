@@ -19,7 +19,6 @@ export default function Page() {
   return (
     <>
       <section className="relative overflow-hidden pt-10 sm:pt-14">
-        <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
         <div aria-hidden className="glow-brand absolute inset-x-0 top-0 -z-10 h-[420px]" />
         <Container>
           <Breadcrumbs items={[{ name: "Assessment", path: "/assessment" }]} />
@@ -29,7 +28,7 @@ export default function Page() {
                 <Eyebrow>Diagnóstico gratuito</Eyebrow>
               </Reveal>
               <Reveal delay={80}>
-                <h1 className="font-display mt-5 text-balance text-[2.6rem] text-fg sm:text-5xl lg:text-[4.2rem]">
+                <h1 className="font-display mt-4 text-balance text-[2.15rem] text-fg sm:text-[2.75rem] lg:text-[3.15rem]">
                   Qual é o nível de maturidade da sua IA?
                 </h1>
               </Reveal>

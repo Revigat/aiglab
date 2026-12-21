@@ -8,7 +8,7 @@ const styles: Record<Status, string> = {
   warn: "bg-warn/10 text-warn border-warn/30",
   danger: "bg-danger/10 text-danger border-danger/30",
   info: "bg-info/10 text-info border-info/30",
-  neutral: "bg-white/[0.05] text-fg-muted border-line-strong",
+  neutral: "bg-surface-2 text-fg-muted border-line-strong",
 };
 
 const dots: Record<Status, string> = {

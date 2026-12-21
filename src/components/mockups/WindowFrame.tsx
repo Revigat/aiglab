@@ -26,12 +26,12 @@ export function WindowFrame({
       aria-label={`${title}: interface demonstrativa`}
       {...(parallax ? { "data-parallax": "18" } : {})}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line bg-white/[0.02] px-4 py-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex shrink-0 gap-1.5" aria-hidden>
-            <span className="size-2.5 rounded-full bg-white/10" />
-            <span className="size-2.5 rounded-full bg-white/10" />
-            <span className="size-2.5 rounded-full bg-white/10" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
           </div>
           <span className="min-w-0 truncate font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
             {title}
@@ -70,7 +70,7 @@ export function Metric({
     brand: "text-brand-300",
   }[tone];
   return (
-    <div className="rounded-xl border border-line bg-white/[0.02] p-3.5">
+    <div className="rounded-xl border border-line bg-surface p-3.5">
       <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{label}</p>
       <p className={cn("mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-none", color)}>
         {value}

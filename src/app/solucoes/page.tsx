@@ -48,7 +48,7 @@ export default function Page() {
             <Reveal as="li" key={s.href} delay={(i % 3) * 70}>
               <Link href={s.href} className="card card-hover group flex h-full flex-col p-6">
                 <span className="font-misc text-xs text-brand-300">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="font-display mt-3 text-[2rem] text-fg">{s.label}</h2>
+                <h2 className="font-display mt-3 text-[1.7rem] text-fg">{s.label}</h2>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{s.desc}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-300">
                   Conhecer <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />

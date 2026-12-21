@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
-import { NetworkCanvas } from "@/components/ui/NetworkCanvas";
 
 export function FinalCTA({
   title = "Sua empresa já usa IA. Agora precisa provar que a controla.",
@@ -17,22 +16,13 @@ export function FinalCTA({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="grid-bg absolute inset-0 -z-10 rotate-180" />
-      <div aria-hidden className="network-fade-both absolute inset-0 -z-10">
-        <NetworkCanvas density={0.8} opacity={0.7} />
-      </div>
-      <div aria-hidden className="network-dim absolute inset-0 -z-10" />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-1/2 -z-10 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-3xl"
-      />
+    <section className="cta-band relative overflow-hidden py-16 sm:py-20">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
           <SplitHeadline
             as="h2"
             mask
-            className="font-display text-[2.5rem] text-fg sm:text-6xl lg:text-[5.4rem]"
+            className="font-display text-[2rem] text-fg sm:text-[2.6rem] lg:text-[3.1rem]"
           >
             {title}
           </SplitHeadline>

@@ -38,58 +38,12 @@ Quatro papéis, nas classes `font-display`, `font-misc`, `font-body` e `font-mon
 
 | Papel | Classe | Fonte | Uso |
 | --- | --- | --- | --- |
-| Títulos | `font-display` | Teko SemiBold (600), caixa alta | h1, h2 e títulos de seção |
-| Rótulos | `font-misc` | Eurostile, com Michroma no lugar | números, badges, labels, inputs, eyebrows |
-| Texto | `font-body` | Spline Sans | parágrafos e interface |
+| Títulos | `font-display` | Newsreader | h1, h2 e títulos de seção |
+| Rótulos | `font-misc` | Inter, caixa alta | números, badges, labels, eyebrows |
+| Texto | `font-body` | Inter | parágrafos e interface |
 | Mono | `font-mono` | JetBrains Mono | trechos técnicos e tags de código nos mockups |
 
-O ritmo do Teko fica em `line-height: 1.05`. Mais apertado que isso (0,9) faz a cedilha de Ç cruzar o acento da linha de baixo. O padding curto do título segura o acento da primeira linha.
-
-### Por que Michroma no lugar de Eurostile Bold
-
-Eurostile Bold é uma fonte paga da Monotype. Os arquivos não entram neste repositório.
-
-Entre as opções livres avaliadas:
-
-- **Michroma**: retrabalho de Microgramma/Eurostile. O "O" é largo e quadrado (mais largo do que alto) e a largura média das capitulares fica perto de 0,88em. É o recorte mais próximo de Eurostile Bold.
-- **Saira / Saira Semi Condensed** (Bold): mais estreitas (cerca de 0,59em e 0,52em) e com "O" oval. Boas para UI, longe da largura quadrada.
-- **Exo 2** (Bold): geométrica, mas o "O" é circular, não quadrado.
-
-Michroma entra como substituto. A pilha em `--font-misc` / `.font-misc` começa com `'Eurostile'` e `'Eurostile Bold'`, então uma licença instalada no sistema ou um `@font-face` com esse nome passa na frente sem trocar os componentes.
-
-### Como usar Eurostile licenciado
-
-1. Coloque o arquivo (de preferência woff2 do corte Bold) em `src/fonts/Eurostile-Bold.woff2`. Não faça commit de uma fonte sem licença.
-2. Declare a família com o nome `Eurostile` para a pilha atual pegá-la sozinha. Em `src/app/globals.css`:
-
-```css
-@font-face {
-  font-family: "Eurostile";
-  src: url("../fonts/Eurostile-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-```
-
-O caminho do `url()` é relativo ao CSS. Com o arquivo em `src/fonts`, `../fonts/` a partir de `src/app/globals.css` está correto.
-
-3. Alternativa com `next/font/local`, se quiser o fallback de métricas do Next. Em `src/app/layout.tsx`:
-
-```tsx
-import localFont from "next/font/local";
-
-const eurostile = localFont({
-  src: "../fonts/Eurostile-Bold.woff2",
-  weight: "700",
-  display: "swap",
-  variable: "--font-eurostile",
-});
-```
-
-Aplique `eurostile.variable` no `<html>` e coloque `var(--font-eurostile)` logo depois de `"Eurostile"` na pilha de `.font-misc`.
-
-Enquanto o arquivo não existir, o navegador ignora o nome `Eurostile` e usa Michroma.
+A identidade visual usa fundo branco, superfícies cinza-claro e verde esmeralda, com fotografia editorial em preto e branco nas composições principais.
 
 ## Learn More
 

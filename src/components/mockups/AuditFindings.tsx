@@ -31,13 +31,13 @@ export function AuditFindings({ className }: { className?: string }) {
       <div className="p-4 sm:p-5">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {summary.map((s) => (
-            <div key={s.label} className="rounded-lg border border-line bg-white/[0.02] px-3 py-2.5">
+            <div key={s.label} className="rounded-lg border border-line bg-surface px-3 py-2.5">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">{s.label}</p>
               <p data-count={s.value} className={cn("mt-1 font-mono text-xl font-semibold tabular-nums", s.tone ?? "text-fg")}>{s.value}</p>
             </div>
           ))}
         </div>
-        <div className="mt-3 rounded-xl border border-line bg-white/[0.02]">
+        <div className="mt-3 rounded-xl border border-line bg-surface">
           <div className="grid grid-cols-[52px_minmax(0,1fr)_max-content] items-center gap-2 border-b border-line px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle @2xl:grid-cols-[52px_minmax(0,1fr)_minmax(0,110px)_max-content]">
             <span>ID</span>
             <span>Finding</span>

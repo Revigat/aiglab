@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { NetworkCanvas } from "@/components/ui/NetworkCanvas";
+import { EditorialVisual, type EditorialPhoto, type EditorialVariant } from "@/components/ui/EditorialVisual";
 import { cn } from "@/lib/utils";
 
 export type Crumb = { name: string; path: string };
@@ -48,6 +48,8 @@ export function PageHero({
   secondary = ctas.secondary,
   aside,
   align = "left",
+  visualPhoto = "review",
+  visualVariant = "trend",
   children,
 }: {
   eyebrow: string;
@@ -58,25 +60,33 @@ export function PageHero({
   secondary?: { label: string; href: string } | null;
   aside?: ReactNode;
   align?: "left" | "center";
+  visualPhoto?: EditorialPhoto;
+  visualVariant?: EditorialVariant;
   children?: ReactNode;
 }) {
+  const showEditorial = !aside;
   return (
-    <section className="relative overflow-hidden pt-10 sm:pt-14 lg:pt-16">
-      <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
-      <div aria-hidden className="network-fade absolute inset-0 -z-10">
-        <NetworkCanvas density={0.8} opacity={0.75} />
-      </div>
-      <div aria-hidden className={cn("absolute inset-0 -z-10", align === "center" ? "network-dim" : "network-dim-wide")} />
+    <section className="relative overflow-hidden border-b border-line bg-bg pt-10 sm:pt-14 lg:pt-16">
       <div aria-hidden className="glow-brand absolute inset-x-0 top-0 -z-10 h-[420px]" />
       <Container>
         <Breadcrumbs items={crumbs} />
-        <div className={cn("grid gap-10", aside ? "lg:grid-cols-12 lg:items-center" : "")}>
-          <div className={cn(aside ? "lg:col-span-6" : "max-w-3xl", align === "center" && "mx-auto text-center")}>
+        <div
+          className={cn(
+            "grid gap-10 pb-12 lg:pb-16",
+            aside || showEditorial ? "lg:grid-cols-12 lg:items-center" : "",
+          )}
+        >
+          <div
+            className={cn(
+              aside || showEditorial ? "lg:col-span-6" : "max-w-3xl",
+              align === "center" && !aside && !showEditorial && "mx-auto text-center",
+            )}
+          >
             <Reveal>
               <Eyebrow>{eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="font-display mt-5 text-balance text-[2.7rem] text-fg sm:text-6xl lg:text-[5.15rem]">
+              <h1 className="font-display mt-4 text-balance text-[2.15rem] text-fg sm:text-[2.85rem] lg:text-[3.35rem]">
                 {title}
               </h1>
             </Reveal>
@@ -84,7 +94,13 @@ export function PageHero({
               <p className="mt-5 text-pretty text-lg leading-relaxed text-fg-muted">{description}</p>
             </Reveal>
             {(primary || secondary) && (
-              <Reveal delay={240} className={cn("mt-8 flex flex-col gap-3 sm:flex-row", align === "center" && "justify-center")}>
+              <Reveal
+                delay={240}
+                className={cn(
+                  "mt-8 flex flex-col gap-3 sm:flex-row",
+                  align === "center" && !aside && !showEditorial && "justify-center",
+                )}
+              >
                 {primary && (
                   <Button href={primary.href} size="lg" arrow>
                     {primary.label}
@@ -102,6 +118,11 @@ export function PageHero({
           {aside && (
             <Reveal delay={200} className="lg:col-span-6">
               {aside}
+            </Reveal>
+          )}
+          {showEditorial && (
+            <Reveal delay={200} className="lg:col-span-6">
+              <EditorialVisual photo={visualPhoto} variant={visualVariant} />
             </Reveal>
           )}
         </div>

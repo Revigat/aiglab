@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { JetBrains_Mono, Michroma, Spline_Sans, Teko } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { basePath } from "@/lib/utils";
@@ -10,25 +10,19 @@ import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-const teko = Teko({
-  variable: "--font-teko",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   display: "swap",
-  weight: "600",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const michroma = Michroma({
-  variable: "--font-michroma",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: "400",
-});
-
-const spline = Spline_Sans({
-  variable: "--font-spline",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -66,11 +60,10 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: `${site.url}/` },
-  // icon.png e apple-icon.png em src/app são servidos automaticamente pelo Next
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05080f",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${teko.variable} ${michroma.variable} ${spline.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -89,7 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      {/* suppressHydrationWarning: extensões e navegadores embutidos injetam atributos no <body> antes do React carregar */}
       <body className="font-body flex min-h-full flex-col bg-bg text-fg" suppressHydrationWarning>
         <Script id="intro-flag" strategy="beforeInteractive">{`
           (function () {
@@ -113,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollEffects />
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#04121c]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Pular para o conteúdo
         </a>

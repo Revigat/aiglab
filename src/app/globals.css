@@ -1,37 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-spline), "Spline Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", "Source Serif 4", Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
   /* Superfícies */
-  --color-bg: #05080f;
-  --color-bg-elevated: #0a0f1a;
-  --color-surface: #0d1424;
-  --color-surface-2: #121b2e;
-  --color-line: rgba(148, 163, 184, 0.12);
-  --color-line-strong: rgba(148, 163, 184, 0.24);
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f4f5f5;
+  --color-surface: #f7f8f7;
+  --color-surface-2: #eceeed;
+  --color-line: #e2e6e4;
+  --color-line-strong: #cfd6d3;
 
   /* Texto */
-  --color-fg: #e6ecf5;
-  --color-fg-muted: #9aa8bd;
-  /* #7a87a0: 5.5:1 sobre #05080f e ainda AA nas superfícies elevadas (margem sobre 4.5:1). */
-  --color-fg-subtle: #7a87a0;
+  --color-fg: #111817;
+  --color-fg-muted: #525b58;
+  /* #4f5855: contraste AA sobre branco e sobre as superfícies cinza. */
+  --color-fg-subtle: #4f5855;
 
   /* Marca */
-  --color-brand-300: #7dd3fc;
-  --color-brand-400: #38bdf8;
-  --color-brand-500: #0ea5e9;
-  --color-brand-600: #0284c7;
+  --color-brand-200: #005a36;
+  --color-brand-300: #007a48;
+  --color-brand-400: #008751;
+  --color-brand-500: #008751;
+  --color-brand-600: #005a36;
+  --color-accent: #6cc24a;
+  --color-navy: #0b2545;
 
   /* Status */
-  --color-ok: #34d399;
-  --color-warn: #fbbf24;
-  --color-danger: #fb7185;
-  --color-info: #a78bfa;
+  --color-ok: #007a48;
+  --color-warn: #8a5a00;
+  --color-danger: #b42318;
+  --color-info: #0b2545;
 
-  --radius-xl: 0.875rem;
-  --radius-2xl: 1.125rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
 
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   --animate-scan: scan 6s linear infinite;
@@ -85,7 +89,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -101,43 +105,32 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/*
-  Papéis tipográficos.
-  --font-misc começa com Eurostile para uma licença futura entrar na frente do substituto.
-  Regras fora de @layer para o tracking e o caixa não perderem para utilitários do Tailwind.
-*/
 .font-display {
-  font-family: var(--font-teko), "Teko", sans-serif;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 500;
   font-style: normal;
-  /* 1.05 é o menor ritmo em que acento (Á) e cedilha (Ç) do Teko não se cruzam na linha seguinte. */
-  line-height: 1.05;
-  letter-spacing: 0.012em;
-  text-transform: uppercase;
-  padding-block: 0.04em;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  text-transform: none;
 }
 
 .font-misc {
-  font-family: "Eurostile", "Eurostile Bold", var(--font-michroma), "Michroma", sans-serif;
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-style: normal;
-  line-height: 1.25;
-  letter-spacing: 0.07em;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .font-body {
-  font-family: var(--font-spline), "Spline Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .font-mono {
-  font-family: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  font-family: var(--font-mono);
 }
 
-/*
-  Michroma é muito larga. Em pílulas e badges o texto precisa caber na borda:
-  tamanho menor, tracking curto, largura pelo conteúdo, sem quebra.
-*/
 .font-misc.misc-fit {
   display: inline-flex;
   align-items: center;
@@ -148,12 +141,11 @@ body {
   justify-self: start;
   align-self: center;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.15;
-  letter-spacing: 0.01em;
-  padding: 0.12rem 0.38rem;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.45rem;
 }
-/* Texto longo no badge: quebra dentro do cartão em vez de estourar a borda. */
 .font-misc.misc-fit.misc-wrap {
   width: auto;
   max-width: 100%;
@@ -163,217 +155,112 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Frases curtas em chip: podem quebrar dentro do cartão, sem estourar a borda. */
 .font-misc.misc-chip {
   display: inline-block;
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.25;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.08em;
   text-align: center;
 }
 
 .font-misc.misc-tight {
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   width: max-content;
   max-width: 100%;
   justify-self: start;
 }
 
-/* Tagline do logo: 12px, quebra em duas linhas para não estourar o header. */
 .font-misc.logo-tagline {
   display: block;
-  max-width: 11.5rem;
-  font-size: 0.75rem;
+  max-width: 13rem;
+  font-size: 0.68rem;
   line-height: 1.35;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-wrap: balance;
 }
 
 textarea.font-misc,
 .font-misc.normal-case {
   text-transform: none;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
+  font-weight: 400;
 }
 
 .font-misc::placeholder {
   text-transform: none;
   letter-spacing: 0.01em;
-}
-
-.text-glow {
-  text-shadow:
-    0 0 0.029em currentColor,
-    0 0 0.15em color-mix(in srgb, currentColor 32%, transparent);
-}
-
-/*
-  CRT: linhas escuras de 1px a cada 3px sobre o texto, centro mais claro e brilho externo.
-  O preenchimento vai no próprio elemento e nos filhos do SplitText, senão a máscara de linha perde o efeito.
-*/
-.text-scanlines,
-.text-scanlines :is(.split-line, span) {
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(5, 8, 14, 0.55) 0 1px,
-      rgba(5, 8, 14, 0) 1px 3px
-    ),
-    linear-gradient(180deg, #d5dee8 0%, #f4f7fb 34%, #ffffff 50%, #f4f7fb 66%, #c9d3df 100%);
-  background-repeat: repeat, no-repeat;
-  background-size: auto, 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.text-scanlines {
-  filter:
-    drop-shadow(0 0 0.015em rgba(255, 255, 255, 0.9))
-    drop-shadow(0 0 0.11em rgba(214, 226, 238, 0.42));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .text-scanlines {
-    animation: text-scan-flicker 1.15s linear 1;
-  }
-}
-@keyframes text-scan-flicker {
-  0%,
-  72%,
-  100% {
-    filter:
-      drop-shadow(0 0 0.015em rgba(255, 255, 255, 0.9))
-      drop-shadow(0 0 0.11em rgba(214, 226, 238, 0.42));
-  }
-  78% {
-    filter:
-      drop-shadow(0 0 0.01em rgba(255, 255, 255, 0.35))
-      drop-shadow(0 0 0.04em rgba(214, 226, 238, 0.12));
-  }
-  84% {
-    filter:
-      drop-shadow(0 0 0.02em rgba(255, 255, 255, 0.95))
-      drop-shadow(0 0 0.16em rgba(226, 236, 246, 0.55));
-  }
-  90% {
-    filter:
-      drop-shadow(0 0 0.01em rgba(255, 255, 255, 0.5))
-      drop-shadow(0 0 0.07em rgba(214, 226, 238, 0.22));
-  }
-}
-.text-scanlines::selection,
-.text-scanlines :is(.split-line, span)::selection {
-  -webkit-text-fill-color: #fff;
-  color: #fff;
-  background: rgba(56, 189, 248, 0.35);
+  font-weight: 400;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #fff;
+  background: rgba(0, 135, 81, 0.18);
+  color: #111817;
 }
 
-/* Foco acessível e consistente */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-400);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
-/* Fundo em grid discreto */
 .grid-bg {
+  background-color: #f3f4f4;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    linear-gradient(to right, rgba(17, 24, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 23, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .dots-bg {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(17, 24, 23, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
-/* Máscaras para o fundo animado (rede) */
-.network-fade {
-  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
-}
-.network-fade-both {
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
-}
-/* Escurece o centro para manter a legibilidade do texto sobre a rede */
-.network-dim {
-  background: radial-gradient(
-    ellipse 55% 45% at 50% 38%,
-    rgba(5, 8, 15, 0.72),
-    rgba(5, 8, 15, 0.35) 55%,
-    transparent 80%
-  );
+.editorial-grid {
+  background-color: #f3f4f4;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 23, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.network-dim-wide {
-  background: radial-gradient(
-    ellipse 75% 70% at 35% 45%,
-    rgba(5, 8, 15, 0.7),
-    rgba(5, 8, 15, 0.3) 60%,
-    transparent 85%
-  );
-}
-@media (max-width: 767px) {
-  .network-dim,
-  .network-dim-wide {
-    background: radial-gradient(
-      ellipse 95% 60% at 50% 42%,
-      rgba(5, 8, 15, 0.86),
-      rgba(5, 8, 15, 0.45) 60%,
-      transparent 90%
-    );
-  }
-}
-
-/* Brilho suave de marca */
 .glow-brand {
-  background: radial-gradient(
-    60% 50% at 50% 0%,
-    rgba(56, 189, 248, 0.16),
-    transparent 70%
-  );
+  background: radial-gradient(60% 50% at 80% 20%, rgba(0, 135, 81, 0.08), transparent 70%);
 }
 
-/* Card padrão */
 .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  background: #ffffff;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-2xl);
   transition:
     border-color 200ms ease,
     transform 200ms ease,
-    background 200ms ease;
+    box-shadow 200ms ease;
 }
 .card-hover:hover {
   border-color: var(--color-line-strong);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -22px rgba(17, 24, 23, 0.35);
+  transform: translateY(-1px);
 }
 
-/* Janela de produto (mockup) */
 .window {
-  background: linear-gradient(180deg, #0c1322, #090f1b);
-  border: 1px solid var(--color-line-strong);
-  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.06),
-    0 30px 80px -30px rgba(0, 0, 0, 0.9),
-    0 0 120px -40px rgba(56, 189, 248, 0.25);
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 40px -28px rgba(17, 24, 23, 0.28);
 }
 
-/*
-  Reveal: esconde só com JS (html.js, definido no <head>) e só até o GSAP entrar.
-  Sem script o conteúdo fica visível. Redução de movimento mostra tudo parado.
-*/
+.insight-bar {
+  border-left: 3px solid var(--color-brand-500);
+  padding-left: 0.9rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal] > *,
   html.js [data-reveal]:not(:has(> *)) {
@@ -393,12 +280,11 @@ textarea.font-misc,
   overflow: visible !important;
   white-space: normal;
 }
-/* Folga para acento e cedilha dentro da máscara de linha, sem aumentar o vão visual. */
 .split-mask {
   padding-top: 0.14em;
-  padding-bottom: 0.3em;
+  padding-bottom: 0.22em;
   margin-top: -0.14em;
-  margin-bottom: -0.3em;
+  margin-bottom: -0.22em;
 }
 .split-word {
   display: inline-block;
@@ -427,7 +313,6 @@ textarea.font-misc,
   }
 }
 
-/* Metodologia: pin no desktop com movimento; pilha no mobile e com redução de movimento. */
 .method-desktop,
 .method-desktop-link {
   display: none;
@@ -465,7 +350,6 @@ textarea.font-misc,
   pointer-events: auto;
 }
 
-/* Cartões: flicker curto no número e linha sob o título. Só hover de ponteiro fino. */
 .feature-line {
   display: block;
   height: 1px;
@@ -476,74 +360,33 @@ textarea.font-misc,
   transform-origin: left center;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .feature-card:hover .feature-num {
-    animation: feature-num-flicker 0.42s linear;
-  }
   .feature-card:hover .feature-line {
     transform: scaleX(1);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
-@keyframes feature-num-flicker {
-  0% {
-    opacity: 1;
-  }
-  16% {
-    opacity: 0.15;
-  }
-  34% {
-    opacity: 0.95;
-  }
-  50% {
-    opacity: 0.3;
-  }
-  68%,
-  100% {
-    opacity: 1;
-  }
-}
 
-/* Formulário de contato: campos escuros, gradiente e foco mais claro. */
-.contact-drawer :where(input:not([type="checkbox"]), textarea) {
-  background-color: #070b14;
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.06),
-    rgba(255, 255, 255, 0.015) 42%,
-    rgba(0, 0, 0, 0.38)
-  );
-  border-color: rgba(186, 198, 216, 0.32);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -18px 28px rgba(0, 0, 0, 0.45);
-}
-.contact-drawer select {
-  background-color: #070b14;
-  border-color: rgba(186, 198, 216, 0.32);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -18px 28px rgba(0, 0, 0, 0.45);
+.contact-drawer :where(input:not([type="checkbox"]), textarea, select) {
+  background-color: #ffffff;
+  border-color: var(--color-line-strong);
 }
 .contact-drawer :where(input, select, textarea):focus-visible {
-  outline: 2px solid var(--color-brand-400);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 3px;
-  border-color: rgba(56, 189, 248, 0.8);
+  border-color: var(--color-brand-400);
 }
 .contact-drawer button[type="submit"] {
-  font-family: "Eurostile", "Eurostile Bold", var(--font-michroma), "Michroma", sans-serif;
-  font-weight: 400;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: none;
   white-space: normal;
   text-align: center;
   max-width: 100%;
 }
 
-/*
-  A intro não esconde o hero. O texto nasce visível (LCP) e o GSAP só anima transform.
-*/
 .intro-skip {
   display: none;
 }
@@ -551,7 +394,6 @@ html.intro-pending .intro-skip {
   display: inline-flex;
 }
 
-/* Revelação presa do mockup da plataforma. No mobile fica no fluxo, sem pin. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .platform-stage {
     height: calc((100svh - 4.5rem) + 78svh);
@@ -563,7 +405,7 @@ html.intro-pending .intro-skip {
   }
   .platform-frame {
     transform: scale(0.88);
-    clip-path: inset(9% 7% round 18px);
+    clip-path: inset(9% 7% round 12px);
   }
 }
 .method-draw {
@@ -578,19 +420,14 @@ html.intro-pending .intro-skip {
   }
 }
 
-/* Texto com gradiente sutil de marca */
 .text-gradient {
-  background: linear-gradient(90deg, #e6ecf5 0%, #bae6fd 60%, #7dd3fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-brand-600);
 }
 
-/* Barras de progresso do mockup */
 .bar {
   height: 6px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14);
+  background: #e4e8e6;
   overflow: hidden;
 }
 .bar > span {
@@ -599,7 +436,12 @@ html.intro-pending .intro-skip {
   border-radius: 999px;
 }
 
-/* Marquee container */
 .marquee-mask {
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.cta-band {
+  background: #f4f5f5;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }

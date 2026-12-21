@@ -40,7 +40,7 @@ export function Maturity() {
                   "group grid grid-cols-[auto_1fr] items-center gap-4 rounded-xl border p-4 transition-colors sm:grid-cols-[auto_1fr_auto]",
                   i === maturityLevels.length - 1
                     ? "border-brand-500/40 bg-brand-500/[0.08]"
-                    : "border-line bg-white/[0.02] hover:border-line-strong",
+                    : "border-line bg-surface hover:border-line-strong",
                 )}
               >
                 <span

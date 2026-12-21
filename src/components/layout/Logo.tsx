@@ -52,7 +52,7 @@ export function Logo({
       <span className={cn("flex-col leading-none", markOnlyOnMobile ? "hidden sm:flex" : "flex")}>
         <Wordmark className="text-[19px]" />
         {!compact && (
-          <span className="logo-tagline font-misc mt-1 text-xs text-fg-subtle">{site.tagline}</span>
+          <span className="logo-tagline font-misc mt-1 text-fg-subtle">{site.tagline}</span>
         )}
       </span>
     </Link>

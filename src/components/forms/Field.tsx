@@ -2,11 +2,11 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const inputBase =
-  "font-misc w-full rounded-lg border bg-white/[0.03] px-3.5 py-2.5 text-[13px] text-fg placeholder:text-fg-subtle transition-colors focus:bg-white/[0.05] disabled:opacity-60 aria-[invalid=true]:border-danger/60";
+  "w-full rounded-md border bg-white px-3.5 py-2.5 text-[14px] text-fg placeholder:text-fg-subtle transition-colors focus:bg-white disabled:opacity-60 aria-[invalid=true]:border-danger/60";
 
 export function Label({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="font-misc mb-2 block text-xs text-fg-subtle">
+    <label htmlFor={htmlFor} className="mb-2 block text-xs font-semibold text-fg-subtle">
       {children}
       {optional && <span className="ml-1.5 text-xs font-normal text-fg-subtle">(opcional)</span>}
     </label>
@@ -31,7 +31,7 @@ export function Input({ error, className, id, ...props }: InputProps) {
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? errId : undefined}
-        className={cn(inputBase, error ? "border-danger/60" : "border-line-strong hover:border-white/30", className)}
+        className={cn(inputBase, error ? "border-danger/60" : "border-line-strong hover:border-brand-500", className)}
         {...props}
       />
       <ErrorText id={errId}>{error}</ErrorText>
@@ -48,7 +48,7 @@ export function Select({ error, className, id, children, ...props }: SelectProps
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? errId : undefined}
-        className={cn(inputBase, "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%239aa8bd%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat pr-10", error ? "border-danger/60" : "border-line-strong hover:border-white/30", className)}
+        className={cn(inputBase, "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23525b58%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat pr-10", error ? "border-danger/60" : "border-line-strong hover:border-brand-500", className)}
         {...props}
       >
         {children}
@@ -67,7 +67,7 @@ export function Textarea({ error, className, id, ...props }: TextareaProps) {
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? errId : undefined}
-        className={cn(inputBase, "normal-case min-h-[140px] resize-y", error ? "border-danger/60" : "border-line-strong hover:border-white/30", className)}
+        className={cn(inputBase, "normal-case min-h-[140px] resize-y", error ? "border-danger/60" : "border-line-strong hover:border-brand-500", className)}
         {...props}
       />
       <ErrorText id={errId}>{error}</ErrorText>
@@ -99,7 +99,7 @@ export function Checkbox({
           onChange={(e) => onChange(e.target.checked)}
           aria-invalid={!!error}
           aria-describedby={error ? errId : undefined}
-          className="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded border border-line-strong bg-white/[0.03] checked:border-brand-400 checked:bg-brand-500 checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2304121c%22 stroke-width=%223.5%22><path d=%22m5 12 5 5L20 7%22/></svg>')] checked:bg-[length:12px] checked:bg-center checked:bg-no-repeat"
+          className="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded border border-line-strong bg-surface checked:border-brand-400 checked:bg-brand-500 checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%223.5%22><path d=%22m5 12 5 5L20 7%22/></svg>')] checked:bg-[length:12px] checked:bg-center checked:bg-no-repeat"
         />
         <span>{children}</span>
       </label>

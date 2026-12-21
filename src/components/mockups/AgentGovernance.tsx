@@ -32,7 +32,7 @@ export function AgentGovernance({ className }: { className?: string }) {
   return (
     <WindowFrame title="Agent Governance" className={className}>
       <div className="grid gap-4 p-4 sm:p-5 @3xl:grid-cols-[1fr_1.1fr]">
-        <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="grid size-10 place-items-center rounded-lg border border-brand-500/30 bg-brand-500/10">
@@ -72,7 +72,7 @@ export function AgentGovernance({ className }: { className?: string }) {
         </div>
 
         <div className="grid gap-3">
-          <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+          <div className="rounded-xl border border-line bg-surface p-4">
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">
               Permissões de ferramentas
             </p>
@@ -117,7 +117,7 @@ export function AgentGovernance({ className }: { className?: string }) {
                   <span className="rounded-md bg-ok/15 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-ok">
                     aprovar
                   </span>
-                  <span className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-fg-muted">
+                  <span className="rounded-md bg-surface-2 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-fg-muted">
                     revisar
                   </span>
                   <span className="rounded-md bg-danger/15 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-danger">

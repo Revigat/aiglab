@@ -76,7 +76,8 @@ export default function Page() {
         crumbs={[{ name: "Plataforma", path: "/plataforma" }]}
         primary={{ label: "Solicitar early access", href: "/contato?tema=plataforma" }}
         secondary={{ label: "Diagnosticar minha IA", href: "/assessment" }}
-        align="center"
+        visualPhoto="group"
+        visualVariant="bars"
       >
         <Reveal delay={300} className="mt-8 flex flex-wrap items-center justify-center gap-2">
           <Badge status="info">design partners abertos</Badge>
@@ -94,7 +95,7 @@ export default function Page() {
               <article key={s.eyebrow} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <Reveal className={reverse ? "lg:col-span-5 lg:order-2" : "lg:col-span-5"}>
                   <p className="font-misc text-xs uppercase tracking-[0.16em] text-brand-300">{s.eyebrow}</p>
-                  <h2 className="font-display mt-4 text-balance text-[2.1rem] text-fg sm:text-[2.8rem]">
+                  <h2 className="font-display mt-4 text-balance text-[1.85rem] text-fg sm:text-[2.25rem]">
                     {s.title}
                   </h2>
                   <p className="mt-4 leading-relaxed text-fg-muted">{s.desc}</p>

@@ -30,7 +30,8 @@ export default function Page() {
         }
         description="Identificar → Avaliar → Controlar → Monitorar → Evidenciar → Melhorar. Cada etapa produz um resultado concreto que a próxima consome. Quando algo muda (modelo, uso, regulação, incidente), o ciclo recomeça onde precisa."
         crumbs={[{ name: "Metodologia", path: "/metodologia" }]}
-        align="center"
+        visualPhoto="women"
+        visualVariant="gauge"
       />
 
       <Section className="mt-6">
@@ -39,7 +40,7 @@ export default function Page() {
             <Reveal as="li" key={m.step} delay={i * 50} className="card grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
               <div className="lg:col-span-3">
                 <p className="font-misc text-sm tracking-[0.16em] text-brand-300">{m.step}</p>
-                <h2 className="font-display mt-2 text-[2.4rem] text-fg">{m.name}</h2>
+                <h2 className="font-display mt-2 text-[1.85rem] text-fg sm:text-[2.15rem]">{m.name}</h2>
                 <p className="mt-1 text-sm text-fg-muted">{m.short}</p>
               </div>
               <div className="lg:col-span-5">

@@ -37,7 +37,7 @@ export function Trust() {
       <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it, i) => (
           <Reveal as="li" key={it.title} delay={(i % 3) * 70} className="card card-hover flex gap-4 p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-surface">
               <it.icon className="size-[18px] text-brand-300" aria-hidden />
             </span>
             <div>

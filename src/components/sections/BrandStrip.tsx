@@ -82,7 +82,7 @@ export function BrandStatement() {
         <SplitHeadline
           as="h2"
           mask
-          className="font-display mt-5 text-[2.15rem] text-fg sm:text-5xl lg:text-[4.35rem]"
+          className="font-display mt-5 text-[1.85rem] text-fg sm:text-[2.35rem] lg:text-[2.75rem]"
         >
           Demonstramos, com evidências técnicas, que seus sistemas de IA estão identificados,
           avaliados, controlados e monitorados.

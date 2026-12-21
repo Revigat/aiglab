@@ -6,9 +6,7 @@ import { ctas } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { ControlCenter } from "@/components/mockups/ControlCenter";
-import { NetworkCanvas } from "@/components/ui/NetworkCanvas";
-import { LogoMark, Wordmark } from "@/components/layout/Logo";
+import { EditorialVisual } from "@/components/ui/EditorialVisual";
 import { loadGsap, scheduleAfterPaint } from "@/lib/gsap";
 
 const INTRO_KEY = "aig-intro";
@@ -51,7 +49,6 @@ export function Hero() {
     const show = () => {
       const gsap = gsapRef.current;
       if (gsap) {
-        // O h1 do hero é o LCP: não escrevemos estilo nele, para a primeira pintura continuar valendo.
         gsap.set(el.querySelectorAll("[data-intro]:not([data-intro='title'])"), {
           y: 0,
           yPercent: 0,
@@ -117,29 +114,21 @@ export function Hero() {
         const ctx = gsap.context(() => {
           const tl = gsap.timeline({ onComplete: finish });
           tlRef.current = tl;
-          tl.fromTo("[data-intro='mark']", { scale: 0.92 }, { scale: 1, duration: 0.36, ease: "power3.out" }, 0)
-            .fromTo("[data-intro='sub']", { y: 14 }, { y: 0, duration: 0.38, ease: "power3.out" }, 0.4)
+          tl.fromTo("[data-intro='sub']", { y: 10 }, { y: 0, duration: 0.38, ease: "power3.out" }, 0.08)
             .fromTo(
               "[data-intro='cta'] > *",
-              { y: 12 },
+              { y: 10 },
               { y: 0, duration: 0.32, stagger: 0.06, ease: "power3.out" },
-              0.52,
+              0.22,
             )
-            .fromTo("[data-intro='method']", { y: 10 }, { y: 0, duration: 0.32, ease: "power3.out" }, 0.66)
-            .fromTo("[data-intro='net']", { y: 8 }, { y: 0, duration: 0.7, ease: "power1.out" }, 0.16)
+            .fromTo("[data-intro='method']", { y: 8 }, { y: 0, duration: 0.32, ease: "power3.out" }, 0.34)
             .fromTo(
-              "[data-intro='mock']",
-              { scale: 0.94, y: 22 },
-              { scale: 1, y: 0, duration: 0.62, ease: "power3.out" },
-              0.68,
-            )
-            .fromTo(
-              "[data-intro='panel']",
+              "[data-intro='visual']",
               { y: 16 },
-              { y: 0, duration: 0.36, stagger: 0.05, ease: "power2.out" },
-              0.82,
+              { y: 0, duration: 0.55, ease: "power3.out" },
+              0.18,
             );
-          if (tl.duration() > 1.45) tl.timeScale(tl.duration() / 1.45);
+          if (tl.duration() > 1.2) tl.timeScale(tl.duration() / 1.2);
           if (skipRef.current) {
             tl.progress(1);
             tl.kill();
@@ -159,19 +148,12 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} data-hero className="relative overflow-hidden pt-14 sm:pt-20 lg:pt-24">
-      <div aria-hidden data-parallax="14" className="grid-bg absolute inset-0 -z-10" />
-      <div aria-hidden data-intro="net" data-parallax="28" className="network-fade absolute inset-0 -z-10">
-        <NetworkCanvas />
-      </div>
-      <div aria-hidden className="network-dim absolute inset-0 -z-10" />
-      <div aria-hidden data-parallax="16" className="glow-brand absolute inset-x-0 top-0 -z-10 h-[520px]" />
-
+    <section ref={root} data-hero className="relative overflow-hidden border-b border-line bg-bg pt-10 sm:pt-14 lg:pt-16">
       {live
         ? createPortal(
             <button
               type="button"
-              className="fixed bottom-5 right-5 z-[60] inline-flex items-center rounded-full border border-line bg-bg/90 px-3 py-1.5 font-misc text-xs text-fg-muted shadow-lg backdrop-blur"
+              className="fixed bottom-5 right-5 z-[60] inline-flex items-center rounded-md border border-line bg-bg px-3 py-1.5 text-xs text-fg-muted shadow-sm"
               onClick={() => {
                 skipRef.current = true;
                 markVisit();
@@ -197,62 +179,50 @@ export function Hero() {
         : null}
 
       <Container>
-        <div className="mx-auto max-w-4xl text-center">
-          <div data-intro="mark" className="flex flex-col items-center">
-            <LogoMark className="size-24 sm:size-28" />
-            <Wordmark className="mt-3 text-3xl sm:text-4xl" />
-            <p className="font-misc mt-3 text-xs text-fg-subtle">
-              Governança de Inteligência Artificial
+        <div className="grid items-center gap-10 pb-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
+          <div className="lg:col-span-6">
+            <div data-intro="sub">
+              <Eyebrow>AI Governance · Risk · Agentes</Eyebrow>
+            </div>
+            <h1
+              data-intro="title"
+              className="font-display mt-4 text-[2.15rem] text-fg sm:text-[2.85rem] lg:text-[3.45rem]"
+            >
+              Sua empresa usa IA.{" "}
+              <span>Mas consegue provar que ela está sob controle?</span>
+            </h1>
+            <p data-intro="sub" className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-fg-muted">
+              Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
+              E transformamos governança em <span className="font-medium text-fg">evidência técnica</span>.
             </p>
+            <div data-intro="cta" className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={ctas.primary.href} size="lg" arrow className="w-full sm:w-auto">
+                {ctas.primary.label}
+              </Button>
+              <Button href={ctas.secondary.href} size="lg" variant="secondary" className="w-full sm:w-auto">
+                {ctas.secondary.label}
+              </Button>
+            </div>
+            <ol
+              data-intro="method"
+              className="font-misc mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[11px] text-fg-subtle"
+            >
+              {method.map((m, i) => (
+                <li key={m} className="flex items-center gap-2">
+                  <span className={i === 0 ? "text-brand-500" : ""}>{m}</span>
+                  {i < method.length - 1 && (
+                    <span aria-hidden className="text-fg-subtle/60">
+                      →
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
-          <div data-intro="sub" className="mt-8">
-            <Eyebrow>AI Governance · Risk · Agentes</Eyebrow>
-          </div>
-          <h1
-            data-intro="title"
-            className="font-display text-scanlines mt-6 text-[2.55rem] sm:text-[3.4rem] lg:text-[4.5rem]"
-          >
-            Sua empresa usa IA.{" "}
-            <span>Mas consegue provar que ela está sob controle?</span>
-          </h1>
-          <p data-intro="sub" className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted sm:text-xl">
-            Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
-            E transformamos governança em <span className="font-medium text-fg">evidência técnica</span>.
-          </p>
-          <div data-intro="cta" className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={ctas.primary.href} size="lg" arrow className="w-full sm:w-auto">
-              {ctas.primary.label}
-            </Button>
-            <Button href={ctas.secondary.href} size="lg" variant="secondary" className="w-full sm:w-auto">
-              {ctas.secondary.label}
-            </Button>
-          </div>
-          <ol
-            data-intro="method"
-            className="font-misc mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs text-fg-subtle"
-          >
-            {method.map((m, i) => (
-              <li key={m} className="flex items-center gap-2">
-                <span className={i === 0 ? "text-brand-300" : ""}>{m}</span>
-                {i < method.length - 1 && (
-                  <span aria-hidden className="text-fg-subtle/60">
-                    →
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
 
-        <div data-intro="mock" className="relative mt-14 sm:mt-16 lg:mt-20">
-          <div
-            aria-hidden
-            className="absolute -inset-x-10 top-10 -z-10 h-[70%] rounded-full bg-brand-500/10 blur-3xl"
-          />
-          <ControlCenter introCount />
-          <p className="font-misc mt-4 text-center text-xs text-fg-subtle">
-            Interface demonstrativa da plataforma em desenvolvimento · dados fictícios
-          </p>
+          <div data-intro="visual" className="lg:col-span-6">
+            <EditorialVisual photo="hero" variant="circle" priority />
+          </div>
         </div>
       </Container>
       {live ? <span className="sr-only">Introdução em andamento. Escape ou o botão Pular encerra.</span> : null}

@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -31,8 +30,7 @@ export function Evidence() {
             </p>
             <ul className="grid gap-2">
               {proofs.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 text-[14px] text-fg-muted">
-                  <Check className="size-3.5 shrink-0 text-ok" aria-hidden />
+                <li key={p} className="insight-bar flex items-center gap-2.5 text-[14px] text-fg-muted">
                   {p}
                 </li>
               ))}
