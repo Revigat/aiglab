@@ -2,6 +2,8 @@ import { HelpCircle } from "lucide-react";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
+import { editorialPhotos } from "@/config/editorial";
 
 const tools = [
   "ChatGPT",
@@ -61,7 +63,16 @@ export function Problem() {
           </Reveal>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="grid min-w-0 gap-5 lg:col-span-7">
+          <EditorialVisualFrame
+            src={editorialPhotos.collab.src}
+            alt={editorialPhotos.collab.alt}
+            eyebrow="Operação"
+            caption="Times, fornecedores e áreas passam a olhar o mesmo sistema, com o mesmo critério."
+            objectPosition="74% 12%"
+            aspect="16/9"
+            multiply
+          />
           <Reveal delay={100} className="card p-6 sm:p-8">
             <p className="mb-5 font-misc text-xs uppercase tracking-[0.14em] text-fg-subtle">
               E muitas empresas não sabem

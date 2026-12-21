@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
+import { editorialPhotos } from "@/config/editorial";
 
 const criteria = [
   {
@@ -38,12 +40,23 @@ const duties = ["como usa", "com quais dados", "com qual supervisão", "pelo reg
 export function HighRisk() {
   return (
     <Section id="alto-risco">
-      <SectionHeading
-        eyebrow="Alto risco"
-        title="O que torna uma IA de alto risco não é a tecnologia. É o uso."
-        description="Cinco perguntas separam uma automação inofensiva de um sistema que precisa de controle e evidência."
-        align="center"
-      />
+      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="min-w-0 lg:col-span-6">
+          <SectionHeading
+            eyebrow="Alto risco"
+            title="O que torna uma IA de alto risco não é a tecnologia. É o uso."
+            description="Cinco perguntas separam uma automação inofensiva de um sistema que precisa de controle e evidência."
+          />
+        </div>
+        <div className="min-w-0 lg:col-span-6">
+          <EditorialVisualFrame
+            src={editorialPhotos.riskGauge.src}
+            alt={editorialPhotos.riskGauge.alt}
+            eyebrow="Maturidade e risco"
+            caption="O nível de controle aparece no uso: dados, decisão, supervisão e rastro."
+          />
+        </div>
+      </div>
 
       <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {criteria.map((c, i) => (
