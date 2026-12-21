@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-As fontes são carregadas com [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (`display: swap`), sem pedido ao Google no navegador.
+As fontes são self-hosted em `src/fonts` e carregadas com [`next/font/local`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (`display: swap`), sem pedido ao Google no build nem no navegador.
 
 ## Leads (`NEXT_PUBLIC_LEAD_ENDPOINT`)
 
