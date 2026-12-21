@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
 import { basePath } from "@/lib/utils";
@@ -10,26 +10,38 @@ import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: [
+    {
+      path: "../fonts/newsreader/newsreader-latin-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/newsreader/newsreader-latin-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-newsreader",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "../fonts/inter/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  adjustFontFallback: "Arial",
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = localFont({
+  src: "../fonts/jetbrains-mono/jetbrains-mono-latin.woff2",
   variable: "--font-jetbrains",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: "400 600",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
