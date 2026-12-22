@@ -175,14 +175,8 @@ body {
   justify-self: start;
 }
 
-.font-misc.logo-tagline {
-  display: block;
-  max-width: 13rem;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-wrap: balance;
-}
+/* Tipografia do logo vive no SVG do Wordmark (textLength + letterSpacing). */
+
 
 textarea.font-misc,
 .font-misc.normal-case {
