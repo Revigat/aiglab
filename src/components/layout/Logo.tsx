@@ -2,6 +2,9 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+/** Largura tipográfica do lockup (viewBox); subtítulo usa o mesmo valor em textLength. */
+const WORDMARK_WIDTH = 248;
+
 /**
  * Emblema portal/escudo "A" em SVG vetorial.
  * Pilares usam `currentColor` para inverter em fundos escuros; a trave permanece esmeralda.
@@ -26,33 +29,101 @@ export function LogoMark({
       {title ? <title>{title}</title> : null}
       <path
         fill="currentColor"
-        d="M46.40,1.20 L46.40,28.00 L35.00,35.50 L32.00,56.50 L32.00,58.80 L11.80,58.80 L30.00,71.20 L30.50,72.00 L28.80,90.00 L13.80,99.20 L2.00,91.00 L13.20,18.00 Z"
+        d="M46.40,1.20 L46.40,28.00 L35.00,35.50 L32.00,55.20 L32.00,57.60 L10.80,57.60 L28.80,72.40 L29.50,73.20 L28.80,90.00 L13.80,99.20 L2.00,91.00 L13.20,18.00 Z"
       />
       <path
         fill="currentColor"
-        d="M53.60,1.20 L53.60,28.00 L65.00,35.50 L68.00,56.50 L68.00,58.80 L88.20,58.80 L70.00,71.20 L69.50,72.00 L71.20,90.00 L86.20,99.20 L98.00,91.00 L86.80,18.00 Z"
+        d="M53.60,1.20 L53.60,28.00 L65.00,35.50 L68.00,55.20 L68.00,57.60 L89.20,57.60 L71.20,72.40 L70.50,73.20 L71.20,90.00 L86.20,99.20 L98.00,91.00 L86.80,18.00 Z"
       />
       <path
         className="fill-brand-500"
-        d="M11.80,58.80 L88.20,58.80 L70.00,71.20 L30.00,71.20 Z"
+        d="M10.80,57.60 L89.20,57.60 L71.20,72.40 L28.80,72.40 Z"
       />
     </svg>
   );
 }
 
-/** Wordmark "AIG | LAB": ambos em caixa alta bold extended, divisor esmeralda. */
-export function Wordmark({ className }: { className?: string }) {
+/**
+ * Wordmark + subtítulo em SVG.
+ * `spacingAndGlyphs` estica os glifos (efeito extended) sem abrir lacunas exageradas;
+ * o subtítulo compartilha a mesma largura via textLength.
+ */
+export function Wordmark({
+  className,
+  showTagline = true,
+  inverted = false,
+}: {
+  className?: string;
+  showTagline?: boolean;
+  inverted?: boolean;
+}) {
+  const tag = site.tagline.toUpperCase();
+  const font = "var(--font-sans), ui-sans-serif, system-ui, sans-serif";
+  const leftW = 102;
+  const gap = 10;
+  const dividerW = 3.2;
+  const dividerX = leftW + gap;
+  const rightX = dividerX + dividerW + gap;
+  const rightW = WORDMARK_WIDTH - rightX;
+
   return (
-    <span
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={showTagline ? `0 0 ${WORDMARK_WIDTH} 52` : `0 0 ${WORDMARK_WIDTH} 28`}
+      fill="none"
+      aria-hidden
       className={cn(
-        "logo-wordmark inline-flex items-center",
+        showTagline ? "h-[2.4rem]" : "h-7",
+        "w-auto max-w-full select-none",
         className,
       )}
     >
-      <span className="logo-wordmark-text">{site.wordmark.strong}</span>
-      <span className="logo-wordmark-divider bg-brand-500" aria-hidden />
-      <span className="logo-wordmark-text">{site.wordmark.light}</span>
-    </span>
+      <text
+        x="0"
+        y="22"
+        fill="currentColor"
+        fontFamily={font}
+        fontSize="26"
+        fontWeight="700"
+        textLength={leftW}
+        lengthAdjust="spacingAndGlyphs"
+      >
+        {site.wordmark.strong}
+      </text>
+      <rect
+        x={dividerX}
+        y="2.5"
+        width={dividerW}
+        height="21.5"
+        className="fill-brand-500"
+      />
+      <text
+        x={rightX}
+        y="22"
+        fill="currentColor"
+        fontFamily={font}
+        fontSize="26"
+        fontWeight="700"
+        textLength={rightW}
+        lengthAdjust="spacingAndGlyphs"
+      >
+        {site.wordmark.light}
+      </text>
+      {showTagline ? (
+        <text
+          x="0"
+          y="44"
+          fill={inverted ? "rgba(255,255,255,0.72)" : "#4f5855"}
+          fontFamily={font}
+          fontSize="9"
+          fontWeight="500"
+          textLength={WORDMARK_WIDTH}
+          lengthAdjust="spacing"
+        >
+          {tag}
+        </text>
+      ) : null}
+    </svg>
   );
 }
 
@@ -79,25 +150,12 @@ export function Logo({
       )}
       aria-label={`AIG Lab, ${site.tagline}, página inicial`}
     >
-      <LogoMark className="size-10" />
-      <span
-        className={cn(
-          "min-w-0 flex-col leading-none",
-          markOnlyOnMobile ? "hidden sm:flex" : "flex",
-        )}
-      >
-        <Wordmark />
-        {!compact && (
-          <span
-            className={cn(
-              "logo-tagline mt-1",
-              inverted ? "text-white/70" : "text-fg-subtle",
-            )}
-          >
-            {site.tagline}
-          </span>
-        )}
-      </span>
+      <LogoMark className="h-10 w-auto" />
+      <Wordmark
+        className={cn(markOnlyOnMobile && "hidden sm:block")}
+        showTagline={!compact}
+        inverted={inverted}
+      />
     </Link>
   );
 }

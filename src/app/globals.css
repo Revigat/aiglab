@@ -175,55 +175,8 @@ body {
   justify-self: start;
 }
 
-/* Wordmark do lockup: bold extended + divisor esmeralda + subtítulo tracked. */
-.logo-wordmark {
-  gap: 0.45em;
-  font-size: 1.05rem;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-stretch: expanded;
-}
+/* Tipografia do logo vive no SVG do Wordmark (textLength + letterSpacing). */
 
-.logo-wordmark-text {
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.logo-wordmark-divider {
-  display: inline-block;
-  width: 0.12em;
-  height: 0.92em;
-  flex-shrink: 0;
-  border-radius: 0.5px;
-}
-
-.logo-tagline {
-  display: block;
-  width: 100%;
-  font-family: var(--font-sans);
-  font-size: 0.5rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-align: justify;
-  text-align-last: justify;
-}
-
-@media (min-width: 640px) {
-  .logo-wordmark {
-    font-size: 1.15rem;
-    letter-spacing: 0.14em;
-  }
-
-  .logo-tagline {
-    font-size: 0.54rem;
-    letter-spacing: 0.1em;
-  }
-}
 
 textarea.font-misc,
 .font-misc.normal-case {
