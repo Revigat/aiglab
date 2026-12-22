@@ -49,14 +49,35 @@ export default async function OG() {
             opacity: 0.9,
           }}
         />
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <img src={markSrc} width={64} height={64} alt="" style={{ width: 64, height: 64, objectFit: "contain" }} />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 32, fontFamily: "sans-serif" }}>
-              <span style={{ fontWeight: 800, letterSpacing: -0.5 }}>{site.wordmark.strong}</span>
-              <span style={{ fontWeight: 300 }}>{site.wordmark.light}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <img src={markSrc} width={72} height={72} alt="" style={{ width: 72, height: 72, objectFit: "contain" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                fontSize: 34,
+                fontFamily: "sans-serif",
+                fontWeight: 800,
+                letterSpacing: 4,
+                textTransform: "uppercase",
+              }}
+            >
+              <span>{site.wordmark.strong}</span>
+              <span style={{ width: 4, height: 28, background: "#008751" }} />
+              <span>{site.wordmark.light}</span>
             </span>
-            <span style={{ fontSize: 13, letterSpacing: 3, color: "#525b58", textTransform: "uppercase", fontFamily: "sans-serif" }}>
+            <span
+              style={{
+                fontSize: 12,
+                letterSpacing: 4.5,
+                color: "#525b58",
+                textTransform: "uppercase",
+                fontFamily: "sans-serif",
+                fontWeight: 500,
+              }}
+            >
               {site.tagline}
             </span>
           </div>

@@ -4,8 +4,8 @@
  */
 export const site = {
   name: "AIG Lab",
-  /** Partes do wordmark: "AIG" em peso forte, "Lab" em peso leve. */
-  wordmark: { strong: "AIG", light: "Lab" },
+  /** Partes do wordmark: "AIG" e "LAB" em caixa alta bold, separados por trave esmeralda. */
+  wordmark: { strong: "AIG", light: "LAB" },
   legalName: "AIG Lab · Artificial Intelligence Governance",
   tagline: "Artificial Intelligence Governance",
   description:
