@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { EditorialVisualFrame } from "@/components/ui/EditorialVisualFrame";
 import { editorialPhotos } from "@/config/editorial";
+import { HeroHeadline } from "@/components/sections/HeroHeadline";
 import { loadGsap, scheduleAfterPaint } from "@/lib/gsap";
 
 const INTRO_KEY = "aig-intro";
@@ -185,14 +186,11 @@ export function Hero() {
             <div data-intro="sub">
               <Eyebrow>AI Governance · Risk · Agentes</Eyebrow>
             </div>
-            <h1
-              data-intro="title"
-              className="font-display mt-4 text-[2.15rem] text-fg sm:text-[2.85rem] lg:text-[3.45rem]"
-            >
-              Sua empresa usa IA.{" "}
-              <span>Mas consegue provar que ela está sob controle?</span>
-            </h1>
-            <p data-intro="sub" className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-fg-muted">
+            <HeroHeadline />
+            <p data-intro="sub" className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-fg">
+              E você consegue provar que ela está sob controle?
+            </p>
+            <p data-intro="sub" className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-fg-muted">
               Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
               E transformamos governança em <span className="font-medium text-fg">evidência técnica</span>.
             </p>
