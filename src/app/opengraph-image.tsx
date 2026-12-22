@@ -10,8 +10,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OG() {
-  const mark = await readFile(join(process.cwd(), "public", "brand", "aig-mark-512.png"));
-  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
+  const lockup = await readFile(join(process.cwd(), "public", "brand", "aig-lockup.png"));
+  const lockupSrc = `data:image/png;base64,${lockup.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -49,39 +49,13 @@ export default async function OG() {
             opacity: 0.9,
           }}
         />
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <img src={markSrc} width={72} height={72} alt="" style={{ width: 72, height: 72, objectFit: "contain" }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                fontSize: 34,
-                fontFamily: "sans-serif",
-                fontWeight: 800,
-                letterSpacing: 4,
-                textTransform: "uppercase",
-              }}
-            >
-              <span>{site.wordmark.strong}</span>
-              <span style={{ width: 4, height: 28, background: "#008751" }} />
-              <span>{site.wordmark.light}</span>
-            </span>
-            <span
-              style={{
-                fontSize: 12,
-                letterSpacing: 4.5,
-                color: "#525b58",
-                textTransform: "uppercase",
-                fontFamily: "sans-serif",
-                fontWeight: 500,
-              }}
-            >
-              {site.tagline}
-            </span>
-          </div>
-        </div>
+        <img
+          src={lockupSrc}
+          width={420}
+          height={114}
+          alt=""
+          style={{ width: 420, height: 114, objectFit: "contain", objectPosition: "left center" }}
+        />
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 980 }}>
           <div style={{ fontSize: 58, fontWeight: 500, lineHeight: 1.12, letterSpacing: -1.4 }}>
             Nós implementamos IA na sua empresa. Com governança. Antes que ela vire risco.
