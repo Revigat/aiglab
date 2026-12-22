@@ -187,12 +187,10 @@ export function Hero() {
               <Eyebrow>AI Governance · Risk · Agentes</Eyebrow>
             </div>
             <HeroHeadline />
-            <p data-intro="sub" className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-fg">
-              E você consegue provar que ela está sob controle?
-            </p>
-            <p data-intro="sub" className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-fg-muted">
-              Identificamos, avaliamos, controlamos e monitoramos seus sistemas e agentes de IA.
-              E transformamos governança em <span className="font-medium text-fg">evidência técnica</span>.
+            <p data-intro="sub" className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-fg-muted">
+              Do desenvolvimento à gestão: identificamos riscos, avaliamos, controlamos e monitoramos seus
+              sistemas e agentes de IA. E transformamos governança em{" "}
+              <span className="font-medium text-fg">evidência técnica</span>.
             </p>
             <div data-intro="cta" className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={ctas.primary.href} size="lg" arrow className="w-full sm:w-auto">
