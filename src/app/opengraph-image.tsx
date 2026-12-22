@@ -63,7 +63,7 @@ export default async function OG() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 980 }}>
           <div style={{ fontSize: 58, fontWeight: 500, lineHeight: 1.12, letterSpacing: -1.4 }}>
-            Sua empresa usa IA. Mas consegue provar que ela está sob controle?
+            Nós implementamos IA na sua empresa. Com governança. Antes que ela vire risco.
           </div>
           <div style={{ fontSize: 26, color: "#525b58", maxWidth: 900, lineHeight: 1.35, fontFamily: "sans-serif" }}>
             Identificamos, avaliamos, controlamos e monitoramos sistemas de IA, e transformamos governança em
