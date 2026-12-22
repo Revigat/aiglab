@@ -58,9 +58,10 @@ export default function Page() {
           { name: "Monitoramento", desc: "Ações, custos, aprovações e desvios acompanhados continuamente, com resposta definida." },
         ],
         visual: <UseCaseFlow />,
-        visualTitle: "Quando o agente age, quando confirma, quando escala",
+        visualEyebrow: "Caso de uso: Lia",
+        visualTitle: "Da pergunta à resposta validada, com registro.",
         visualDescription:
-          "A camada de governança ao redor do fluxo define os gates. Não é o prompt que decide, são regras verificáveis, logadas e auditáveis.",
+          "Lia consulta só o que a pessoa pode ver, confere antes de falar e mostra a fonte. Se algo for alterado, um humano confirma. Tudo fica registrado.",
         deliverables: [
           "Inventário e classificação de agentes",
           "Agent Passport por agente (identidade, propósito, permissões, limites)",
