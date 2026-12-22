@@ -43,6 +43,12 @@ Quatro papéis, nas classes `font-display`, `font-misc`, `font-body` e `font-mon
 | Texto | `font-body` | Inter | parágrafos e interface |
 | Mono | `font-mono` | JetBrains Mono | trechos técnicos e tags de código nos mockups |
 
+### Finais rotativos do hero
+
+`src/components/sections/HeroHeadline.tsx` guarda os textos e a marcação; `heroSignatures.ts` guarda a animação. O arquivo variável da Newsreader cobre pesos de 200 a 800, e cada final usa esse eixo de um jeito: governança assenta na linha, controle vira um controle deslizante, segurança se fecha em um bloco, custo perde peso e prova se decifra. Cada final fica 3 segundos parado (`HOLD`). O CSS descreve o estado final, que é o que aparece sem JavaScript e com `prefers-reduced-motion`.
+
+Licenças: fontes sob SIL OFL 1.1 (`OFL.txt` em cada pasta de `src/fonts`); GSAP sob a [licença padrão gratuita](https://gsap.com/standard-license), que permite uso comercial.
+
 A identidade visual usa fundo branco, superfícies cinza-claro e verde esmeralda, com fotografia editorial em preto e branco nas composições principais.
 
 ## Learn More
