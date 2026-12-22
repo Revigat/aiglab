@@ -175,9 +175,6 @@ body {
   justify-self: start;
 }
 
-/* Tipografia do logo vive no SVG do Wordmark (textLength + letterSpacing). */
-
-
 textarea.font-misc,
 .font-misc.normal-case {
   text-transform: none;
