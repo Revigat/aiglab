@@ -14,7 +14,8 @@ const newsreader = localFont({
   src: [
     {
       path: "../fonts/newsreader/newsreader-latin-normal.woff2",
-      weight: "400 700",
+      // Faixa completa do eixo wght do arquivo: o hero anima de 200 a 800.
+      weight: "200 800",
       style: "normal",
     },
     {

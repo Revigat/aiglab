@@ -447,22 +447,122 @@ html.intro-pending .intro-skip {
   border-bottom: 1px solid var(--color-line);
 }
 
+/*
+ * Finais rotativos do hero. O CSS descreve sempre o estado final (sem JS e com
+ * movimento reduzido é o que aparece); a entrada e a saída ficam em heroSignatures.ts.
+ * Os cinco finais dividem a mesma célula do grid, então a altura é a do maior.
+ */
 .hero-rotate {
   display: grid;
+  container-type: inline-size;
+  color: var(--color-brand-500);
 }
-.hero-rotate > span {
+.hero-ending {
   grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 0.45s ease;
+  visibility: hidden;
 }
-.hero-rotate > span.is-active {
-  opacity: 1;
+.hero-ending.is-active {
+  visibility: visible;
+}
+.hero-line {
+  display: block;
+  /* 9.9em é a largura do final mais longo: ele cabe em uma linha em qualquer tela. */
+  font-size: min(1.12em, calc(100cqi / 9.9));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.hero-lead {
+  font-weight: 300;
+}
+.hero-key {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.hero-tail {
+  display: block;
+  margin-top: 0.42em;
+  font-size: 0.62em;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+/*
+ * Cada letra (e cada palavra do apoio) mora em uma célula com a largura do peso
+ * final, dada pela cópia invisível em ::after. Mudar o peso não empurra as vizinhas.
+ */
+.hero-cell {
+  position: relative;
+  display: inline-block;
+}
+.hero-cell::after {
+  content: attr(data-c);
+  visibility: hidden;
+}
+.hero-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-content: center;
+}
+.hero-glyph.is-code {
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  line-height: calc(1.2 / 0.74);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-rotate > span {
-    transition: none;
-  }
+.hero-mark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-mark > span {
+  position: absolute;
+}
+.hero-rule {
+  inset: auto 0.04em -0.03em 0;
+  height: 0.05em;
+  background: currentColor;
+  transform-origin: left center;
+}
+.hero-rail {
+  inset: auto 0.04em -0.03em 0;
+  height: 0.05em;
+}
+.hero-rail::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0.24em;
+  height: 0.24em;
+  border: 0.05em solid currentColor;
+  border-radius: 999px;
+  background: var(--color-bg);
+  transform: translate(50%, -50%);
+}
+.hero-doors {
+  inset: 0.1em -0.11em -0.03em;
+  border-radius: 0.07em;
+  background: var(--color-brand-500);
+}
+.hero-marker {
+  inset: 0.38em -0.08em 0.06em -0.1em;
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  transform-origin: left center;
+}
+.hero-ending[data-theme="seguranca"] [data-letter] {
+  color: #ffffff;
+}
+.hero-ending[data-theme="custo"] .hero-rule {
+  right: 0;
+  bottom: -0.09em;
+  height: 0.12em;
+  clip-path: polygon(0 0, 100% 85%, 100% 100%, 0 100%);
+}
+.hero-ending[data-theme="prova"] .hero-key {
+  color: var(--color-brand-600);
 }
 
 .editorial-frame-accent {
