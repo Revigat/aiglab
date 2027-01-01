@@ -35,8 +35,8 @@ export function Logo({
   className?: string;
   compact?: boolean;
   /**
-   * No mobile, usa a versão reforçada (pequeno) do lockup;
-   * a partir de `sm`, o lockup completo com descriptor.
+   * @deprecated Prefer `compact` no header. Mantido por compatibilidade:
+   * no mobile usa a versão reforçada; a partir de `sm`, o lockup completo.
    */
   markOnlyOnMobile?: boolean;
   /** Versão clara do lockup (fundo escuro). */
@@ -51,15 +51,15 @@ export function Logo({
       : "/brand/polaris-pequeno-fundo-claro.svg",
   );
 
-  // Compact / mobile-first: reforçado. Desktop com markOnlyOnMobile: completo.
-  const primarySrc = compact || markOnlyOnMobile ? smallSrc : fullSrc;
-  const desktopSrc = fullSrc;
+  // Header (`compact`): sempre a versão reforçada, sem descriptor ilegível.
+  // Footer / demais: lockup completo com "Governança + Engenharia de IA".
+  const useSmall = compact || markOnlyOnMobile;
 
   return (
     <Link
       href="/"
       className={cn(
-        "flex items-center overflow-visible rounded-md",
+        "flex shrink-0 items-center overflow-visible rounded-md",
         inverted ? "text-white" : "text-fg",
         className,
       )}
@@ -67,28 +67,28 @@ export function Logo({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={primarySrc}
+        src={useSmall ? smallSrc : fullSrc}
         alt=""
-        width={compact ? 200 : 220}
-        height={compact ? 54 : 60}
+        width={compact ? 180 : 240}
+        height={compact ? 48 : 72}
         className={cn(
           "w-auto select-none object-contain object-left",
-          markOnlyOnMobile
-            ? "max-w-[min(100%,9.75rem)] h-9"
-            : compact
-              ? "max-w-[min(100%,14.5rem)] h-10 sm:h-11"
-              : "max-w-[min(100%,14.5rem)] h-10 sm:h-11",
-          markOnlyOnMobile ? "sm:hidden" : "block",
+          compact
+            ? // Mobile: compacto o bastante para caber com menu; sm+: um pouco maior
+              "h-8 max-w-[7.25rem] min-[400px]:max-w-[8.25rem] sm:h-10 sm:max-w-[11.5rem] lg:h-11 lg:max-w-[13rem]"
+            : markOnlyOnMobile
+              ? "h-8 max-w-[7.25rem] sm:hidden"
+              : "h-10 max-w-[min(100%,14.5rem)] sm:h-11 sm:max-w-[min(100%,16rem)]",
         )}
       />
-      {markOnlyOnMobile ? (
+      {markOnlyOnMobile && !compact ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={desktopSrc}
+          src={fullSrc}
           alt=""
           width={240}
           height={72}
-          className="hidden h-12 w-auto max-w-[min(100%,16.5rem)] select-none object-contain object-left sm:block lg:h-[52px]"
+          className="hidden h-11 w-auto max-w-[min(100%,15rem)] select-none object-contain object-left sm:block lg:h-12"
         />
       ) : null}
     </Link>

@@ -3,7 +3,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
-import { basePath, withBasePath } from "@/lib/utils";
+import { basePath } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/MotionRoot";
@@ -46,7 +46,9 @@ const jetbrains = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Origem sem subpath: o basePath (/polaris) é aplicado uma vez nos assets
+  // (evita URLs duplicadas tipo /polaris/polaris/opengraph-image).
+  metadataBase: new URL("https://revigat.github.io"),
   title: {
     default: `${site.name}: Governança de IA com evidências técnicas`,
     template: `%s | ${site.name}`,
@@ -59,18 +61,18 @@ export const metadata: Metadata = {
     { name: "Filippe Revigat", url: "https://revigat.github.io/" },
   ],
   creator: site.legalName,
-  // Caminhos com basePath (ex.: /aiglab/...) para funcionar no Pages e no preview local.
+  // URLs absolutas (já incluem /polaris) — não passam de novo pelo basePath.
   icons: {
     icon: [
-      { url: withBasePath("/favicon.ico"), sizes: "any" },
-      { url: withBasePath("/brand/polaris-icone-32.png"), sizes: "32x32", type: "image/png" },
-      { url: withBasePath("/icon.png"), type: "image/png" },
-      { url: withBasePath("/brand/polaris-icone-192.png"), sizes: "192x192", type: "image/png" },
-      { url: withBasePath("/brand/polaris-icone-512.png"), sizes: "512x512", type: "image/png" },
+      { url: `${site.url}/favicon.ico`, sizes: "any" },
+      { url: `${site.url}/brand/polaris-icone-32.png`, sizes: "32x32", type: "image/png" },
+      { url: `${site.url}/icon.png`, type: "image/png" },
+      { url: `${site.url}/brand/polaris-icone-192.png`, sizes: "192x192", type: "image/png" },
+      { url: `${site.url}/brand/polaris-icone-512.png`, sizes: "512x512", type: "image/png" },
     ],
     apple: [
-      { url: withBasePath("/apple-icon.png"), sizes: "180x180", type: "image/png" },
-      { url: withBasePath("/brand/polaris-icone-180.png"), sizes: "180x180", type: "image/png" },
+      { url: `${site.url}/apple-icon.png`, sizes: "180x180", type: "image/png" },
+      { url: `${site.url}/brand/polaris-icone-180.png`, sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
@@ -80,13 +82,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name}: Governança de IA com evidências técnicas`,
     description: site.description,
-    images: [{ url: `${site.url}/opengraph-image`, width: 1200, height: 630, alt: site.name }],
+    images: [
+      {
+        url: `${site.url}/brand/polaris-og-1200x630.png`,
+        width: 1200,
+        height: 630,
+        alt: site.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name}: Governança de IA`,
     description: site.description,
-    images: [`${site.url}/opengraph-image`],
+    images: [`${site.url}/brand/polaris-og-1200x630.png`],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: `${site.url}/` },

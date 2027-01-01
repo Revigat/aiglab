@@ -68,8 +68,9 @@ export function Header() {
           : "border-line bg-bg",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[72px] lg:px-10">
-        <Logo markOnlyOnMobile />
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:h-[72px] lg:px-10">
+        {/* `compact`: versão reforçada sem descriptor (legível no header). */}
+        <Logo compact />
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) =>
@@ -147,8 +148,13 @@ export function Header() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <Button href={ctas.primary.href} size="sm" className="px-3 text-[13px]">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+          {/* Abaixo de ~480px o CTA some: só logo + menu, com folga clara. */}
+          <Button
+            href={ctas.primary.href}
+            size="sm"
+            className="hidden px-2.5 text-[12px] min-[480px]:inline-flex sm:px-3 sm:text-[13px]"
+          >
             {ctas.primary.label}
           </Button>
           <button

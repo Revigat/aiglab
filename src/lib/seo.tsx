@@ -22,12 +22,19 @@ export function pageMetadata({ title, description, path, keywords }: PageMeta): 
       type: "website",
       locale: site.locale,
       siteName: site.name,
-      images: [{ url: `${site.url}/opengraph-image`, width: 1200, height: 630 }],
+      images: [
+        {
+          url: `${site.url}/brand/polaris-og-1200x630.png`,
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${site.name}`,
       description,
+      images: [`${site.url}/brand/polaris-og-1200x630.png`],
     },
   };
 }
