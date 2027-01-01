@@ -149,14 +149,12 @@ export function Header() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-          {/* Abaixo de ~480px o CTA some: só logo + menu, com folga clara. */}
-          <Button
-            href={ctas.primary.href}
-            size="sm"
-            className="hidden px-2.5 text-[12px] min-[480px]:inline-flex sm:px-3 sm:text-[13px]"
-          >
-            {ctas.primary.label}
-          </Button>
+          {/* Wrapper esconde o CTA abaixo de ~480px (evita conflito hidden vs inline-flex do Button). */}
+          <div className="hidden min-[480px]:block">
+            <Button href={ctas.primary.href} size="sm" className="px-2.5 text-[12px] sm:px-3 sm:text-[13px]">
+              {ctas.primary.label}
+            </Button>
+          </div>
           <button
             type="button"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
