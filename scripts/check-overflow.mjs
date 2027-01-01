@@ -133,7 +133,7 @@ async function main() {
   await call("Runtime.enable");
   await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await call("Page.addScriptToEvaluateOnNewDocument", {
-    source: "try{sessionStorage.setItem('aig-intro','1')}catch(e){}",
+    source: "try{sessionStorage.setItem('polaris-intro','1')}catch(e){}",
   });
 
   const problems = [];

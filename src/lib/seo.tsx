@@ -36,10 +36,16 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.legalName,
-    alternateName: site.name,
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    alternateName: site.legalName,
+    legalName: site.legalName,
     url: site.url,
-    logo: `${site.url}/brand/aig-mark-512.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/brand/polaris-icone-512.png`,
+    },
+    image: `${site.url}/brand/polaris-og-1200x630.png`,
     email: site.email,
     description: site.description,
     address: {
@@ -49,6 +55,15 @@ export function organizationJsonLd() {
       addressCountry: "BR",
     },
     sameAs: [site.linkedin],
+    founder: { "@id": site.personId },
+    employee: {
+      "@type": "Person",
+      "@id": site.personId,
+      name: "Filippe Revigat",
+      url: "https://revigat.github.io/",
+      jobTitle:
+        "Especialista em Estratégia Digital, Marketing Digital e Inteligência Artificial",
+    },
     knowsAbout: [
       "AI Governance",
       "AI Risk Management",
@@ -56,6 +71,7 @@ export function organizationJsonLd() {
       "NIST AI RMF",
       "LGPD",
       "Governança de agentes de IA",
+      "Engenharia de IA",
     ],
   };
 }
@@ -64,10 +80,12 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${site.url}/#website`,
     name: site.name,
+    alternateName: site.legalName,
     url: site.url,
     inLanguage: "pt-BR",
-    publisher: { "@type": "Organization", name: site.legalName },
+    publisher: { "@id": `${site.url}/#organization` },
   };
 }
 
@@ -85,7 +103,7 @@ export function serviceJsonLd(input: {
     serviceType: input.serviceType,
     url: `${site.url}${input.path}`,
     areaServed: { "@type": "Country", name: "Brasil" },
-    provider: { "@type": "Organization", name: site.legalName, url: site.url },
+    provider: { "@id": `${site.url}/#organization` },
     audience: { "@type": "BusinessAudience", name: "Empresas Enterprise" },
   };
 }

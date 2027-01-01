@@ -3,7 +3,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/config/site";
-import { basePath } from "@/lib/utils";
+import { basePath, withBasePath } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionRoot } from "@/components/motion/MotionRoot";
@@ -54,8 +54,25 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [...site.keywords],
   applicationName: site.name,
-  authors: [{ name: site.legalName }],
+  authors: [
+    { name: site.legalName, url: site.url },
+    { name: "Filippe Revigat", url: "https://revigat.github.io/" },
+  ],
   creator: site.legalName,
+  // Caminhos com basePath (ex.: /aiglab/...) para funcionar no Pages e no preview local.
+  icons: {
+    icon: [
+      { url: withBasePath("/favicon.ico"), sizes: "any" },
+      { url: withBasePath("/brand/polaris-icone-32.png"), sizes: "32x32", type: "image/png" },
+      { url: withBasePath("/icon.png"), type: "image/png" },
+      { url: withBasePath("/brand/polaris-icone-192.png"), sizes: "192x192", type: "image/png" },
+      { url: withBasePath("/brand/polaris-icone-512.png"), sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: withBasePath("/apple-icon.png"), sizes: "180x180", type: "image/png" },
+      { url: withBasePath("/brand/polaris-icone-180.png"), sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -104,7 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               var path = location.pathname.replace(/\\/+$/, "") || "/";
               var home = path === (base || "/");
               var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-              var seen = sessionStorage.getItem("aig-intro") === "1";
+              var seen = sessionStorage.getItem("polaris-intro") === "1";
               if (home && !reduce && !seen) {
                 document.documentElement.classList.add("intro-pending");
                 setTimeout(function () {

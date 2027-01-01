@@ -11,7 +11,7 @@ import { editorialPhotos } from "@/config/editorial";
 import { HeroHeadline } from "@/components/sections/HeroHeadline";
 import { loadGsap, scheduleAfterPaint } from "@/lib/gsap";
 
-const INTRO_KEY = "aig-intro";
+const INTRO_KEY = "polaris-intro";
 const method = ["Identificar", "Avaliar", "Controlar", "Monitorar", "Evidenciar", "Melhorar"];
 
 function markVisit() {
