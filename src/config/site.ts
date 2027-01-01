@@ -3,20 +3,21 @@
  * Altere aqui para refletir em todo o site (nome, domínio, contato, SEO).
  */
 export const site = {
-  name: "AIG Lab",
-  /** Partes do wordmark: "AIG" e "LAB" em caixa alta bold, separados por trave esmeralda. */
-  wordmark: { strong: "AIG", light: "LAB" },
-  legalName: "AIG Lab · Artificial Intelligence Governance",
-  tagline: "Artificial Intelligence Governance",
+  name: "Polaris",
+  /** Descriptor curto usado sob o wordmark e em metadados. */
+  tagline: "Governança + Engenharia de IA",
+  legalName: "Polaris · Governança + Engenharia de IA",
   description:
     "Governança de Inteligência Artificial para empresas: identificamos, avaliamos, controlamos e monitoramos sistemas de IA, modelos e agentes autônomos, e transformamos governança em evidências técnicas.",
-  /** URL pública sem barra final. GitHub Pages: https://revigat.github.io/aiglab. Trocar ao apontar domínio próprio. */
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://revigat.github.io/aiglab",
+  /** URL pública sem barra final. GitHub Pages: https://revigat.github.io/polaris. Trocar ao apontar domínio próprio. */
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://revigat.github.io/polaris",
   locale: "pt_BR",
-  email: "contato@aiglab.ai",
+  email: "contato@polaris.ai",
   phone: "+55 11 0000-0000",
   address: "São Paulo, SP, Brasil",
-  linkedin: "https://www.linkedin.com/company/aiglab",
+  linkedin: "https://www.linkedin.com/in/filippe-revigat",
+  /** Person @id canônico do portfólio (Filippe Revigat). */
+  personId: "https://revigat.github.io/#person",
   keywords: [
     "Governança de IA",
     "Governança de Inteligência Artificial",
@@ -32,6 +33,7 @@ export const site = {
     "ISO 42001",
     "NIST AI RMF",
     "LGPD e IA",
+    "Polaris",
   ],
 } as const;
 

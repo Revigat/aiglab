@@ -2,7 +2,7 @@ export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-/** Prefixo do site quando publicado em subcaminho (ex.: GitHub Pages /aiglab). */
+/** Prefixo do site quando publicado em subcaminho (ex.: GitHub Pages /polaris). */
 export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 
 /** Para `src` de imagens e `href` de arquivos estáticos; `next/link` já aplica o basePath sozinho. */
